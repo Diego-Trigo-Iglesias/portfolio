@@ -12,14 +12,14 @@ export const experiencesES: Experience[] = [
     role: "Full-Stack Developer + IoT",
     period: "Jul 2025 — Presente",
     description: [
-      "App web full-stack con Vue.js, React, TypeScript y Node.js para gestion inteligente de alimentacion en piscifactorias.",
-      "Dashboard con visualizacion de datos en tiempo real y metricas de rendimiento productivo.",
-      "Integracion de sensores IoT y sistemas de alimentacion automatizada via API REST.",
+      "App web full-stack con Vue.js, React, TypeScript y Node.js para gestión inteligente de alimentación en piscifactorías.",
+      "Dashboard con visualización de datos en tiempo real y métricas de rendimiento productivo.",
+      "Integración de sensores IoT y sistemas de alimentación automatizada via API REST.",
     ],
     technologies: ["Vue.js", "React", "TypeScript", "Node.js", "MongoDB", "Docker", "IoT"],
   },
   {
-    company: "Bahia Software",
+    company: "Bahía Software",
     role: "Full-Stack Developer",
     period: "Nov 2024 — Jun 2025",
     description: [
@@ -34,9 +34,9 @@ export const experiencesES: Experience[] = [
     role: "Full-Stack Developer",
     period: "Oct 2021 — Oct 2024",
     description: [
-      "Desarrollo full-stack de aplicaciones criticas para Inditex con Vue.js, TypeScript y Java Spring Boot.",
+      "Desarrollo full-stack de aplicaciones críticas para Inditex con Vue.js, TypeScript y Java Spring Boot.",
       "Arquitectura de microservicios, APIs REST en entornos cloud de alta disponibilidad.",
-      "Optimizacion de rendimiento, testing automatizado, CI/CD y despliegue continuo.",
+      "Optimización de rendimiento, testing automatizado, CI/CD y despliegue continuo.",
     ],
     technologies: ["Vue.js", "TypeScript", "Java", "Spring Boot", "Oracle", "Cloud"],
   },
@@ -46,18 +46,18 @@ export const experiencesES: Experience[] = [
     period: "Sep 2020 — Sep 2021",
     description: [
       "Aplicaciones web para el sector bancario con Java Spring Boot en el backend.",
-      "Implementacion de pruebas automatizadas, pipelines CI/CD y despliegue continuo.",
-      "Migraciones tecnologicas y refactoring de sistemas legacy.",
+      "Implementación de pruebas automatizadas, pipelines CI/CD y despliegue continuo.",
+      "Migraciones tecnológicas y refactorización de sistemas legacy.",
     ],
     technologies: ["Java", "Spring Boot", "PostgreSQL", "Jenkins", "Git"],
   },
   {
     company: "Coremain",
-    role: "Desarrollador en practicas",
+    role: "Desarrollador en prácticas",
     period: "Abr 2020 — Ago 2020",
     description: [
-      "Formacion en desarrollo web full-stack con JavaScript, HTML/CSS y Java.",
-      "Colaboracion en proyectos reales con metodologias agiles.",
+      "Formación en desarrollo web full-stack con JavaScript, HTML/CSS y Java.",
+      "Colaboración en proyectos reales con metodologías ágiles.",
     ],
     technologies: ["JavaScript", "Java", "HTML/CSS", "Git"],
   },
@@ -76,7 +76,7 @@ export const experiencesEN: Experience[] = [
     technologies: ["Vue.js", "React", "TypeScript", "Node.js", "MongoDB", "Docker", "IoT"],
   },
   {
-    company: "Bahia Software",
+    company: "Bahía Software",
     role: "Full-Stack Developer",
     period: "Nov 2024 — Jun 2025",
     description: [

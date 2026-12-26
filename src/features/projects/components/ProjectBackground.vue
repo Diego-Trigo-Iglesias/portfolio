@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { isTransitioning } from "../../../composables/useProjectTransition";
-import { projectId, recentProjectId } from "../../../composables/useRouteObserver";
+import { projectId } from "../../../composables/useRouteObserver";
 </script>
 
 <template>
   <div
     :class="[
       'project-background-blend',
-      typeof recentProjectId === 'string' && `project-${recentProjectId}`,
       isTransitioning && `project-background-blend-transitioning`,
       typeof projectId === 'string' && `project-background-blend-visible`,
     ]"
@@ -15,7 +14,6 @@ import { projectId, recentProjectId } from "../../../composables/useRouteObserve
   <div
     :class="[
       'project-background',
-      typeof recentProjectId === 'string' && `project-${recentProjectId}`,
       typeof projectId === 'string' && `project-background-visible`,
       isTransitioning && `project-background-transitioning`,
     ]"

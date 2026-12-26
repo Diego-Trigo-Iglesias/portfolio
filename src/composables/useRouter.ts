@@ -1,27 +1,8 @@
-export const useRouter = () => {
-  const push = (path: string) => {
-    if (typeof window !== "undefined") {
-      // The intercepted pushState in useRoute.ts will automatically trigger path updates
-      window.history.pushState(null, "", path);
-    }
-  };
+import { toBrowserPath } from "../utils/paths";
 
-  const replace = (path: string) => {
-    if (typeof window !== "undefined") {
-      // The intercepted replaceState in useRoute.ts will automatically trigger path updates
-      window.history.replaceState(null, "", path);
-    }
-  };
-
-  const back = () => {
-    if (typeof window !== "undefined") {
-      window.history?.back?.();
-    }
-  };
-
-  return {
-    push,
-    replace,
-    back,
-  };
-};
+/** Works with app routes; useRouteObserver picks up every history change. */
+export const useRouter = () => ({
+  push: (route: string) => window.history.pushState(null, "", toBrowserPath(route)),
+  replace: (route: string) => window.history.replaceState(null, "", toBrowserPath(route)),
+  back: () => window.history.back(),
+});

@@ -1,12 +1,10 @@
 import { waypoints } from "./waypoints";
 import { scenes } from "./scenes";
 import { about } from "./transitions/about";
-import { contact } from "./transitions/contact";
 import { intro } from "./intro";
 
 export const transitions = {
   about,
-  contact,
 };
 
 let isInitialized = false;

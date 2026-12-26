@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watchEffect } from "vue";
+import { computed, ref, shallowRef, watchEffect } from "vue";
 import AppearingText from "./AppearingText.vue";
 import gsap from "gsap";
 
@@ -11,7 +11,7 @@ const props = defineProps<{
 
 const resolvedSize = computed(() => props.size ?? "md");
 
-const appearingTl = ref<gsap.core.Timeline | null>(null);
+const appearingTl = shallowRef<gsap.core.Timeline | null>(null);
 const bannerRef = ref<HTMLDivElement | null>(null);
 const backgroundRef = ref<HTMLDivElement | null>(null);
 
@@ -103,9 +103,10 @@ watchEffect((onInvalidate) => {
   }
 
   &-copy {
+    /* Above the background, which is absolutely positioned. */
+    position: relative;
     font-weight: 700;
     color: var(--color-white-400);
-    font-family: "Inter", monospace;
     text-transform: uppercase;
 
     &-size {

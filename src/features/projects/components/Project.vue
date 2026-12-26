@@ -1,50 +1,19 @@
 <script setup lang="ts">
+import { computed, watch } from "vue";
 import { projectId, projectVisible, recentProjectId } from "../../../composables/useRouteObserver";
 import { isTransitioning } from "../../../composables/useProjectTransition";
-import { ref, watch } from "vue";
-import { projectModules } from "../../../content/projects";
-import ProjectContentComponent from "./ProjectContent.vue";
+import { findProject } from "../../../content/projects";
+import ProjectContent from "./ProjectContent.vue";
 import Footer from "../../../components/Footer.vue";
-import { locale } from "../../../i18n/store";
+import Link from "../../../components/Link.vue";
+import { t } from "../../../i18n/utils/translate";
 import { lenis } from "../../../composables/useScroll";
 
-import type { Locale } from "../../../i18n/types";
-import type { ProjectContent } from "../../../content/types";
-
-const loading = ref(true);
-const content = ref<ProjectContent | null>(null);
-const error = ref<Error | null>(null);
-
-const fetchProject = async (slug: string | undefined) => {
-  if (!slug) return;
-  loading.value = true;
-  error.value = null;
-  try {
-    const projectData = await projectModules[locale.value as Locale][slug]?.default;
-    if (projectData) {
-      content.value = projectData as unknown as ProjectContent;
-    } else {
-      error.value = new Error(`Project ${slug} not found`);
-    }
-  } catch (err) {
-    error.value = new Error(`Failed to fetch project ${slug}`);
-  } finally {
-    loading.value = false;
-  }
-};
+// The last project stays rendered while the page slides out.
+const project = computed(() => (recentProjectId.value ? findProject(recentProjectId.value) : null));
 
 watch(
-  [recentProjectId, locale],
-  () => {
-    if (recentProjectId.value) {
-      fetchProject(recentProjectId.value);
-    }
-  },
-  { immediate: true },
-);
-
-watch(
-  [projectId, isTransitioning, locale],
+  [projectId, isTransitioning],
   () => {
     if (!projectId.value || isTransitioning.value) return;
     lenis.value?.scrollTo(0, { immediate: true });
@@ -54,26 +23,14 @@ watch(
 </script>
 
 <template>
-  <div
-    ref="projectRef"
-    :class="[
-      'project',
-      recentProjectId !== null && `project-${recentProjectId}`,
-      isTransitioning && `project-transitioning`,
-      projectVisible && `project-visible`,
-    ]"
-  >
-    <div :class="['project-content-wrapper', projectVisible && `project-content-wrapper-visible`]">
-      <div v-if="error" class="project-error">
-        <p>{{ error.message }}</p>
-        <button @click="fetchProject(recentProjectId ?? undefined)">Reintentar</button>
+  <div class="project">
+    <div :class="['project-content-wrapper', projectVisible && 'project-content-wrapper-visible']">
+      <ProjectContent v-if="project && projectVisible" :project="project" />
+      <div v-else-if="projectVisible" class="project-error">
+        <h1>{{ t("project-not-found") }}</h1>
+        <Link to="/" class="project-error-link">{{ t("back-to-home") }}</Link>
       </div>
-      <ProjectContentComponent
-        v-else-if="content && recentProjectId && projectVisible"
-        :content="content"
-        :projectId="recentProjectId"
-      />
-      <Footer :class="['project-footer', `project-${recentProjectId}`]"></Footer>
+      <Footer v-if="projectVisible" class="project-footer" />
     </div>
   </div>
 </template>
@@ -121,19 +78,18 @@ watch(
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    min-height: 60vh;
     padding: 4rem 2rem;
     color: var(--color-text-400);
     text-align: center;
 
-    button {
+    &-link {
       margin-top: 1rem;
       padding: 0.75rem 2rem;
       background: var(--color-accent-400);
       color: var(--color-accent-text-400);
-      border: none;
-      border-radius: 0.5rem;
-      cursor: pointer;
-      font-size: 1rem;
+      border-radius: 100px;
+      font-weight: 700;
     }
   }
 }

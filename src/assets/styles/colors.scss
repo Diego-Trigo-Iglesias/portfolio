@@ -14,6 +14,8 @@
 
   /* Accent shades */
   --color-accent-dark: #d4677e;
+  /* Pink for text and icons: 5:1 or more on every light surface. */
+  --color-accent-strong: #a82c4b;
   --color-accent: var(--color-pink);
   --color-accent-light: var(--color-coral);
   --color-accent-soft: var(--color-peach);
@@ -42,7 +44,7 @@
 
   /* --- ACCENT TEXT --- */
   --color-accent-400: var(--color-accent);
-  --color-accent-text-400: var(--color-warm-white);
+  --color-accent-text-400: var(--color-darkest);
 
   /* --- GRAYSCALE --- */
   --color-grayscale-500: var(--color-soft);
@@ -63,8 +65,8 @@
   /* --- CYAN → accent mapping --- */
   --color-cyan-500: var(--color-accent);
   --color-cyan-400: var(--color-accent-light);
-  --color-text-cyan-400: #fff5f0;
-  --color-text-cyan-300: var(--color-peach);
+  --color-text-cyan-400: var(--color-darkest);
+  --color-text-cyan-300: var(--color-darkest);
 
   /* --- DARK BLUE → accent mapping --- */
   --color-dark-blue-600: var(--color-accent-dark);
@@ -73,7 +75,7 @@
 
   /* --- HOLOGRAM (box hologram effect) --- */
   --color-hologram-top: var(--color-accent);
-  --color-hologram-bottom: rgba(242, 126, 152, 0.4);
+  --color-hologram-bottom: rgba(253, 180, 190, 0.92);
 
   /* --- MISC --- */
   --color-dark: var(--color-darkest);

@@ -6,35 +6,38 @@ import { threeSizes } from "./utils/sizes";
 import { resources } from "../utils/resources";
 import { raycast } from "./utils/raycast";
 
-let canvas: HTMLCanvasElement | null = null;
+let boot: (() => void) | null = null;
 
-const init = (_canvas: HTMLCanvasElement) => {
-  canvas = _canvas;
+const init = (canvas: HTMLCanvasElement, onReady: () => void) => {
+  // The camera also places the "about" boxes, so it is needed without WebGL too.
+  threeSizes.init(canvas);
+  camera.init();
 
-  const boot = () => {
-    threeSizes.init(_canvas);
-    camera.init();
+  boot = () => {
     renderTarget.init();
-    renderer.init(canvas);
+    if (!renderer.init(canvas)) return;
 
     objects.init();
     raycast.init();
+    onReady();
   };
 
   if (resources.isReady) {
     boot();
   } else {
-    resources.once("ready", boot);
+    resources.on("ready", boot);
   }
 };
 
 const destroy = () => {
+  if (boot) resources.off("ready", boot);
+  boot = null;
+  raycast.destroy();
   threeSizes.destroy();
   renderTarget.destroy();
   renderer.destroy();
   objects.destroy();
   camera.destroy();
-  canvas = null;
 };
 
 export const three = { init, destroy };

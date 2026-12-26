@@ -1,62 +1,83 @@
-import { MeshBasicMaterial, MeshMatcapMaterial } from "three";
+import { MeshBasicMaterial, MeshMatcapMaterial, RepeatWrapping } from "three";
 import { resources } from "../../utils/resources";
 
 import type { Material, Texture } from "three";
 
-/* ------------------------------------------------------------------ */
-/*  Room — single baked lightmap/diffuse texture (no lighting needed)  */
-/* ------------------------------------------------------------------ */
-let roomMaterial: Material | null = null;
-export const getRoomMaterial = (): Material => {
-  if (roomMaterial) return roomMaterial;
-  const texture = resources.items["room-texture"] as Texture;
-  texture.flipY = false; // baked glTF UVs
-  roomMaterial = new MeshBasicMaterial({ map: texture });
-  return roomMaterial;
+/** Flat colours used when a texture could not be downloaded. */
+const FALLBACK = {
+  room: "#e8c79a",
+  desktop: "#2d2e33",
+  head: "#d99a73",
+} as const;
+
+const MATCAP_FALLBACK: Record<string, string> = {
+  black: "#2d2e33",
+  gray: "#8e9096",
+  skin: "#eeb08c",
+  white: "#f4f1ea",
 };
 
-/* Baked screens (desktops) */
-let desktopMaterial: Material | null = null;
-export const getDesktopMaterial = (): Material => {
-  if (desktopMaterial) return desktopMaterial;
-  const texture = resources.items["desktops-texture"] as Texture;
-  texture.flipY = false;
-  desktopMaterial = new MeshBasicMaterial({ map: texture });
-  return desktopMaterial;
-};
+/** Expression sheet: a 4x4 grid. The last row has open eyes and a mouth. */
+const FACE_GRID = 4;
+const FACE_FRAMES = { open: { column: 0, row: 3 }, closed: { column: 3, row: 3 } } as const;
 
-/* ------------------------------------------------------------------ */
-/*  Avatar — matcap materials selected by mesh name                    */
-/* ------------------------------------------------------------------ */
-const matcapCache = new Map<string, Material>();
+export type FaceFrame = keyof typeof FACE_FRAMES;
 
-const matcapByName: Record<string, string> = {
-  black: "matcap-black",
-  gray: "matcap-gray",
-  skin: "matcap-skin",
-  white: "matcap-white",
-  // The head mesh fuses scalp + ears + hair; head.webp is a matcap that renders
-  // dark hair on top and skin on the sides/ears.
-  head: "head-texture",
-  face: "matcap-skin",
-};
+const getTexture = (name: string): Texture | null => (resources.items[name] as Texture | undefined) ?? null;
 
-export const getAvatarMaterial = (meshName: string): Material | null => {
-  const key = matcapByName[meshName];
-  if (!key) return null;
+const cache = new Map<string, Material>();
 
-  if (matcapCache.has(meshName)) return matcapCache.get(meshName)!;
-
-  const texture = resources.items[key] as Texture;
-  const material = new MeshMatcapMaterial({ matcap: texture });
-  matcapCache.set(meshName, material);
+const cached = (key: string, create: () => Material): Material => {
+  const existing = cache.get(key);
+  if (existing) return existing;
+  const material = create();
+  cache.set(key, material);
   return material;
 };
 
-export const getLogoMaterial = (color = "#0ea5e9"): Material => {
-  return new MeshBasicMaterial({ color });
+/** Baked (unlit) texture that follows the UVs exported in the glTF. */
+const createBakedMaterial = (textureName: string, fallback: string): Material => {
+  const texture = getTexture(textureName);
+  if (!texture) return new MeshBasicMaterial({ color: fallback });
+  texture.flipY = false;
+  texture.needsUpdate = true;
+  return new MeshBasicMaterial({ map: texture });
 };
 
-export const getPlainMaterial = (color = "#f8fafc"): Material => {
-  return new MeshBasicMaterial({ color });
+const createMatcapMaterial = (name: string): Material => {
+  const texture = getTexture(`matcap-${name}`);
+  if (!texture) return new MeshBasicMaterial({ color: MATCAP_FALLBACK[name] });
+  return new MeshMatcapMaterial({ matcap: texture });
+};
+
+const createFaceMaterial = (): Material => {
+  const texture = getTexture("face-texture");
+  // Without the sheet the face overlay is simply not drawn.
+  if (!texture) return new MeshBasicMaterial({ visible: false });
+  texture.flipY = false;
+  texture.wrapS = RepeatWrapping;
+  texture.wrapT = RepeatWrapping;
+  texture.repeat.set(1 / FACE_GRID, 1 / FACE_GRID);
+  texture.needsUpdate = true;
+  setFaceFrame("open");
+  return new MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false });
+};
+
+export const setFaceFrame = (frame: FaceFrame) => {
+  const { column, row } = FACE_FRAMES[frame];
+  getTexture("face-texture")?.offset.set(column / FACE_GRID, row / FACE_GRID);
+};
+
+export const getRoomMaterial = () => cached("room", () => createBakedMaterial("room-texture", FALLBACK.room));
+
+export const getDesktopMaterial = () =>
+  cached("desktop", () => createBakedMaterial("desktops-texture", FALLBACK.desktop));
+
+/** Avatar materials, selected by mesh name. */
+export const getAvatarMaterial = (meshName: string): Material | null => {
+  // head.webp is a baked atlas (face, hair and ears), not a matcap.
+  if (meshName === "head") return cached("head", () => createBakedMaterial("head-texture", FALLBACK.head));
+  if (meshName === "face") return cached("face", createFaceMaterial);
+  if (meshName in MATCAP_FALLBACK) return cached(meshName, () => createMatcapMaterial(meshName));
+  return null;
 };

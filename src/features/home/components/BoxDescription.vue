@@ -94,7 +94,7 @@ void wrapperRef;
       gap: var(--space-xs);
       &-icon {
         width: var(--icon-size-xs);
-        --icon-color: var(--color-white-400);
+        --icon-color: var(--color-darkest);
         transform: translateY(-1px);
       }
       &-copy {
