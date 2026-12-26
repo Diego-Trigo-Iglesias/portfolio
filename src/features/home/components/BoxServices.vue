@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { ref } from "vue";
 import gsap from "gsap";
 import { Vector3 } from "three";
 import ProjectedElement from "../../../components/ProjectedElement.vue";
-import { locale } from "../../../i18n/store";
+import { messages } from "../../../i18n/store";
 import { t } from "../../../i18n/utils/translate";
 import AppearingText from "../../../components/AppearingText.vue";
 import { useBoxAnimation } from "../composables/useBoxAnimation";
@@ -28,24 +28,6 @@ const { wrapperRef, handleTimelineCreated } = useBoxAnimation(emit, {
   },
 });
 void wrapperRef;
-
-const SERVICES_EN = [
-  { name: "React & Next.js" },
-  { name: "Vue 3 & Angular" },
-  { name: "Java Spring Boot" },
-  { name: "Node.js & APIs REST" },
-  { name: "Docker & Kubernetes" },
-] as const satisfies { name: string }[];
-
-const SERVICES_ES = [
-  { name: "React & Next.js" },
-  { name: "Vue 3 & Angular" },
-  { name: "Java Spring Boot" },
-  { name: "Node.js y APIs REST" },
-  { name: "Docker y Kubernetes" },
-] as const satisfies { name: string }[];
-
-const services = computed(() => (locale.value === "es" ? SERVICES_ES : SERVICES_EN));
 </script>
 
 <template>
@@ -61,10 +43,10 @@ const services = computed(() => (locale.value === "es" ? SERVICES_ES : SERVICES_
           />
         </div>
         <div class="box-services-list">
-          <div class="box-services-list-item" v-for="(service, index) in services" :key="service.name">
+          <div class="box-services-list-item" v-for="(skill, index) in messages?.skills" :key="index">
             <p class="box-services-list-item-name">
               <AppearingText
-                :text="service.name"
+                :text="skill"
                 :steps="1"
                 :duration="0.35"
                 @timeline:created="(tl: gsap.core.Timeline) => handleTimelineCreated(tl, 0.15 + index * 0.1)"

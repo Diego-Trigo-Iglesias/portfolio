@@ -3,10 +3,14 @@ import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ref, onMounted, onUnmounted, watch } from "vue";
 import { isTransitioning } from "./useProjectTransition";
+import { prefersReducedMotion } from "../utils/motion";
 
 export const lenis = ref<Lenis | null>(null);
-export const projectLenis = ref<Lenis | null>(null);
-export const velocity = ref(0);
+
+/** Scrolls to a section or offset; jumps when the user prefers reduced motion. */
+export const scrollTo = (target: string | number) => {
+  lenis.value?.scrollTo(target, { immediate: prefersReducedMotion() });
+};
 
 const handleScroll = () => {
   ScrollTrigger.update();
@@ -16,12 +20,6 @@ export const useScroll = () => {
   const tick = (time: number) => {
     const instance = lenis.value;
     if (!instance) return;
-
-    if (instance.isScrolling === "smooth" && Math.abs(instance.velocity) > 0) {
-      velocity.value = Math.min(Math.abs(instance.velocity * 0.75), 1);
-    } else {
-      velocity.value = 0;
-    }
 
     instance.raf(time * 1000);
   };
@@ -34,6 +32,7 @@ export const useScroll = () => {
 
     lenis.value = new Lenis({
       lerp: 0.08,
+      smoothWheel: !prefersReducedMotion(),
     });
 
     lenis.value.on("scroll", handleScroll);

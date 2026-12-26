@@ -19,27 +19,33 @@ useProjectTransition();
 <template>
   <Header />
 
-  <!-- main page -->
-  <div :class="{ 'home-wrapper-projectIsReady': projectVisible }">
-    <Home />
-  </div>
-
-  <!-- overlay page -->
-  <ProjectBackground />
-  <div
-    class="project-wrapper"
-    :class="{
-      'project-wrapper-visible': projectVisible,
-      'project-wrapper-transitioning': isTransitioning,
-    }"
-  >
-    <div class="project-content">
-      <Project />
+  <main id="main-content" tabindex="-1">
+    <!-- main page -->
+    <div :class="{ 'home-wrapper-projectIsReady': projectVisible }">
+      <Home />
     </div>
-  </div>
+
+    <!-- overlay page -->
+    <ProjectBackground />
+    <div
+      class="project-wrapper"
+      :class="{
+        'project-wrapper-visible': projectVisible,
+        'project-wrapper-transitioning': isTransitioning,
+      }"
+    >
+      <div class="project-content">
+        <Project />
+      </div>
+    </div>
+  </main>
 </template>
 
 <style lang="scss">
+#main-content:focus {
+  outline: none;
+}
+
 .home-wrapper-projectIsReady {
   visibility: hidden;
   position: fixed;

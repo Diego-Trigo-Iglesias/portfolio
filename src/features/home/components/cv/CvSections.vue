@@ -1,30 +1,21 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { locale } from "../../../../i18n/store";
+import { messages } from "../../../../i18n/store";
 import { t } from "../../../../i18n/utils/translate";
-import { experiencesES, experiencesEN } from "../../../../content/cv/experience";
-import { educationListES, educationListEN } from "../../../../content/cv/education";
-import { certificationsES, certificationsEN } from "../../../../content/cv/certifications";
 import ExperienceTimeline from "./ExperienceTimeline.vue";
 import EducationList from "./EducationList.vue";
 import CertificationList from "./CertificationList.vue";
-
-const isES = computed(() => locale.value === "es");
-const experiences = computed(() => (isES.value ? experiencesES : experiencesEN));
-const educationList = computed(() => (isES.value ? educationListES : educationListEN));
-const certifications = computed(() => (isES.value ? certificationsES : certificationsEN));
 </script>
 
 <template>
-  <section class="cv-sections">
+  <section v-if="messages" class="cv-sections">
     <h2 class="cv-title">{{ t("experience") }}</h2>
-    <ExperienceTimeline :experiences="experiences" />
+    <ExperienceTimeline :experiences="messages.experience" />
 
     <h2 class="cv-title cv-title-spaced">{{ t("education") }}</h2>
-    <EducationList :items="educationList" />
+    <EducationList :items="messages.education" />
 
     <h2 class="cv-title cv-title-spaced">{{ t("certifications") }}</h2>
-    <CertificationList :items="certifications" />
+    <CertificationList :items="messages.certifications" />
   </section>
 </template>
 

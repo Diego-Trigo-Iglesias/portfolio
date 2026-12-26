@@ -2,30 +2,20 @@
 import HeaderLink from "./HeaderLink.vue";
 import { onMounted, ref } from "vue";
 import { t } from "../i18n/utils/translate";
-import { lenis } from "../composables/useScroll";
+import { scrollTo } from "../composables/useScroll";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useHeaderTheme } from "../composables/useHeaderTheme";
 import { projectId } from "../composables/useRouteObserver";
 
-const onClick = (link: string) => {
-  if (!lenis.value) return;
-  lenis.value.scrollTo(link);
-};
 type Active = "about" | "projects" | "contact";
 const active = ref<Active | null>(null);
 const sections: Active[] = ["about", "projects", "contact"];
-const labels = {
-  about: t("about"),
-  projects: t("projects"),
-  contact: t("contact"),
-};
 const mounted = ref(false);
 const bar = ref({ transform: "" });
-const ITEM_W = 128;
 const { isDarkTheme: dark, hasScrolledIntoView: visible } = useHeaderTheme();
 const updateBar = () => {
   const i = sections.indexOf(active.value as Active);
-  bar.value = { transform: `translateX(${i * ITEM_W}px)` };
+  bar.value = { transform: `translateX(${i * 100}%)` };
 };
 onMounted(() => {
   sections.forEach((section) => {
@@ -50,7 +40,10 @@ onMounted(() => {
 });
 </script>
 <template>
-  <div :class="['header-home', { 'header-home-mounted': mounted, 'header-home-isProjectPage': projectId !== null }]">
+  <nav
+    :aria-label="t('main-navigation')"
+    :class="['header-home', { 'header-home-mounted': mounted, 'header-home-isProjectPage': projectId !== null }]"
+  >
     <div :class="['header-home-links', { 'header-home-links-dark': dark }]">
       <div
         :class="[
@@ -68,13 +61,13 @@ onMounted(() => {
           { 'header-home-link-active': active === section && visible },
           'children-unclickable',
         ]"
-        @click="onClick('#' + section)"
+        @click="scrollTo(`#${section}`)"
         :is-dark-theme="dark"
-        :aria-label="labels[section]"
+        :aria-current="active === section ? 'true' : undefined"
         >{{ t(section) }}</HeaderLink
       >
     </div>
-  </div>
+  </nav>
 </template>
 <style scoped lang="scss">
 .header-home {
@@ -86,7 +79,7 @@ onMounted(() => {
   height: var(--height-header);
   align-items: center;
   justify-content: center;
-  display: none;
+  display: flex;
   opacity: 0;
   transition:
     opacity 0.3s ease-in-out,
@@ -94,11 +87,16 @@ onMounted(() => {
   &-isProjectPage {
     transform: translateX(-50%) translateY(-100%);
   }
+  /* On phones it shares the row with the language switch. */
+  @media (max-width: 539px) {
+    left: var(--space-outer);
+    transform: none;
+    &-isProjectPage {
+      transform: translateY(-100%);
+    }
+  }
   &-mounted {
     opacity: 1;
-  }
-  @include mixins.mq("lg") {
-    display: flex;
   }
   &-links {
     position: relative;
@@ -106,13 +104,13 @@ onMounted(() => {
     padding: 3px;
     background-color: var(--color-beige-500);
     border-radius: 100px;
-    color: var(--color-text-400);
+    color: var(--color-white-400);
     transition:
       color 0.1s ease-in-out,
       background-color 0.1s ease-in-out;
     &-dark {
       background-color: var(--color-dark-blue-500);
-      color: var(--color-white-400);
+      color: var(--color-darkest);
     }
   }
   &-bar {
@@ -120,7 +118,7 @@ onMounted(() => {
     top: 3px;
     left: 3px;
     height: calc(100% - 6px);
-    width: 128px;
+    width: calc((100% - 6px) / 3);
     background: var(--color-orange-400);
     border-radius: 100px;
     transition:
@@ -130,7 +128,7 @@ onMounted(() => {
     z-index: 1;
     opacity: 0;
     &-dark {
-      background-color: var(--color-cyan-500);
+      background-color: var(--color-white-400);
     }
     &-active {
       opacity: 1;
@@ -139,17 +137,8 @@ onMounted(() => {
   &-link {
     position: relative;
     z-index: 2;
-    letter-spacing: 0.02em;
-    font-weight: 700;
-    border: none;
-    background: none;
-    transition: color 0.1s ease-in-out;
-    font-size: var(--font-size-md);
-    width: 128px;
-    white-space: nowrap;
-    text-transform: uppercase;
     &-active {
-      color: var(--color-white-400);
+      color: var(--color-darkest);
     }
   }
 }

@@ -1,52 +1,42 @@
 <script setup lang="ts">
-import { ref, watch, onMounted } from "vue";
-import { previews } from "../../../content/projects/previews";
-import { locale } from "../../../i18n/store";
-import PreviewCard from "../../projects/components/PreviewCard.vue";
+import { onMounted } from "vue";
+import { projects } from "../../../content/projects";
+import FeaturedCard from "../../projects/components/FeaturedCard.vue";
+import ProjectRow from "../../projects/components/ProjectRow.vue";
 import NotchSection from "../../../components/NotchSection.vue";
 import Banner from "../../../components/Banner.vue";
 import { t } from "../../../i18n/utils/translate";
-import { isFeatureEnabled } from "../../../utils/features";
 
-import type { ProjectPreview } from "../../../content/types";
+const emit = defineEmits<{ loaded: [] }>();
 
-const loadedPreviews = ref<ProjectPreview[] | null>(null);
+const featured = projects.filter((project) => project.featured);
+const others = projects.filter((project) => !project.featured);
 
-const emit = defineEmits<{
-  (e: "loaded", previews: ProjectPreview[]): void;
-}>();
-
-const loadPreviews = async () => {
-  if (!locale.value) return;
-  const func = previews[locale.value as keyof typeof previews];
-  if (!func) return;
-  const module = await func();
-  loadedPreviews.value = module.default;
-  emit("loaded", module.default);
-};
-
-watch(locale, loadPreviews);
-
-onMounted(loadPreviews);
+onMounted(() => emit("loaded"));
 </script>
 
 <template>
-  <div class="projects">
+  <section class="projects" aria-labelledby="projects-title">
     <NotchSection class="projects-notch-start" />
     <NotchSection class="projects-notch-end" />
     <div class="grid">
       <div class="projects-title">
         <Banner class="projects-title-banner" :copy="t('selected')" size="sm" animated />
-        <h2 class="projects-title-copy">{{ t("projects") }}</h2>
+        <h2 id="projects-title" class="projects-title-copy">{{ t("projects") }}</h2>
       </div>
     </div>
     <div class="grid">
       <div class="projects-cards">
-        <PreviewCard v-for="preview in loadedPreviews" :key="preview.title" :preview="preview" />
-        <PreviewCard v-if="isFeatureEnabled('startProject')" />
+        <FeaturedCard v-for="project in featured" :key="project.slug" :project="project" />
+      </div>
+      <div class="projects-more">
+        <h3 class="projects-more-title">{{ t("more-projects") }}</h3>
+        <ul>
+          <ProjectRow v-for="project in others" :key="project.slug" :project="project" />
+        </ul>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped lang="scss">
@@ -76,44 +66,24 @@ onMounted(loadPreviews);
   }
 
   &-title {
-    position: relative;
-    padding-top: var(--space-md);
-    grid-column: 1 / 13;
-    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    grid-column: 1 / span 12;
 
-    @include mixins.mq("md") {
-      grid-column: 1 / 10;
-    }
-
-    @include mixins.mq("lg") {
-      grid-column: 3 / 8;
-    }
-
-    &-copy {
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      font-size: var(--font-size-title-md);
-      max-width: 100%;
-
-      @include mixins.mq("sm") {
-        font-size: var(--font-size-title-lg);
-      }
-
-      @include mixins.mq("xl") {
-        font-size: var(--font-size-title-xl);
-      }
+    @include mixins.mq("xl") {
+      grid-column: 2 / span 10;
     }
 
     &-banner {
-      position: absolute;
-      top: 0;
-      left: -8px;
-      transform: translate(0, -20%) rotate(-4deg);
+      transform: rotate(-3deg);
+    }
 
-      @include mixins.mq("lg") {
-        left: -16px;
-        transform: translate(0, -20%) rotate(-6deg);
-      }
+    &-copy {
+      font-size: clamp(2.25rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
     }
   }
 
@@ -123,7 +93,6 @@ onMounted(loadPreviews);
       top: 0;
       left: 0;
       transform: translateY(-100%);
-      color: var(--color-beige-400);
       --icon-color: var(--color-beige-400);
     }
 
@@ -131,36 +100,40 @@ onMounted(loadPreviews);
       position: absolute;
       bottom: 0;
       left: 0;
-      color: var(--color-beige-600);
-      --icon-color: var(--color-beige-600);
+      --icon-color: var(--color-background-400);
+    }
+  }
+
+  &-cards,
+  &-more {
+    grid-column: 1 / span 12;
+    max-width: 100%;
+
+    @include mixins.mq("xl") {
+      grid-column: 2 / span 10;
     }
   }
 
   &-cards {
-    max-width: 100%;
-    flex: 1;
-    grid-column: 1 / span 12;
     display: grid;
-    gap: var(--space-md);
-    grid-template-columns: 1fr;
+    gap: 24px;
 
-    @include mixins.mq("sm") {
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: var(--space-lg);
+    @include mixins.mq("md") {
+      grid-template-columns: repeat(2, 1fr);
+
+      > :first-child {
+        grid-column: 1 / -1;
+      }
     }
+  }
 
-    @include mixins.mq("lg") {
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      grid-column: 3 / span 8;
-    }
+  &-more {
+    margin-top: var(--space-xl);
 
-    @include mixins.mq("xl") {
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    }
-
-    @media (max-width: 399px) {
-      grid-template-columns: 1fr;
-      gap: var(--space-md);
+    &-title {
+      margin-bottom: var(--space-md);
+      font-size: var(--font-size-title-sm);
+      font-weight: 800;
     }
   }
 }

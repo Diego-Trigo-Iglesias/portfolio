@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Certification } from "../../../../content/cv/certifications";
+import type { Messages } from "../../../../i18n/types";
 
 defineProps<{
-  items: Certification[];
+  items: Messages["certifications"];
 }>();
 </script>
 
@@ -10,10 +10,21 @@ defineProps<{
   <div class="cert-grid">
     <article v-for="(cert, index) in items" :key="index" class="cert-card">
       <div class="cert-header">
-        <svg class="cert-badge" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="8" r="6"/>
-          <path d="M15.5 21.8l-1.2-3.8h-4.6l-1.2 3.8"/>
-          <path d="M6.5 16l4.2-1.5"/>
+        <svg
+          class="cert-badge"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.5 21.8l-1.2-3.8h-4.6l-1.2 3.8" />
+          <path d="M6.5 16l4.2-1.5" />
         </svg>
         <span class="cert-issuer">{{ cert.issuer }}</span>
       </div>
@@ -40,7 +51,9 @@ defineProps<{
   background: var(--color-background-200);
   border-radius: 12px;
   border: 1px solid var(--color-grayscale-400);
-  transition: border-color 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
 }
 
 .cert-card:hover {
@@ -56,14 +69,14 @@ defineProps<{
 }
 
 .cert-badge {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
   flex-shrink: 0;
 }
 
 .cert-issuer {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }

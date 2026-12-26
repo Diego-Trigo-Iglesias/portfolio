@@ -3,6 +3,7 @@ import { sizes } from "../utils/sizes";
 import { sceneWeights } from "./scenes";
 import { points } from "./waypoints-data";
 import { Vector3 } from "three";
+import { prefersReducedMotion } from "../utils/motion";
 
 import type { SceneKey } from "./types";
 
@@ -48,6 +49,11 @@ function updateReferences() {
     SceneKey,
     number,
   ][];
+
+  // Reduced motion: hold one fixed shot per section instead of travelling.
+  if (prefersReducedMotion() && active.length > 1) {
+    active.sort(([, a], [, b]) => b - a).length = 1;
+  }
 
   positions = active.map(([key]) => resolvedPoints[key as keyof typeof resolvedPoints]!.position);
   focuses = active.map(([key]) => resolvedPoints[key as keyof typeof resolvedPoints]!.focus);

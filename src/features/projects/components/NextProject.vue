@@ -2,19 +2,17 @@
 import ArrowRight from "../../../components/icons/ArrowRight.vue";
 import { t } from "../../../i18n/utils/translate";
 
-import type { ProjectPreview } from "../../../content/types";
+import type { Project } from "../../../content/projects";
 
-const { project } = defineProps<{
-  project: ProjectPreview;
-}>();
+defineProps<{ project: Project }>();
 </script>
 
 <template>
   <div class="next-project children-unclickable">
-    <img :src="project.thumbnail" :alt="project.title" class="next-project-image" />
+    <img v-if="project.image" :src="project.image" alt="" width="1280" height="720" class="next-project-image" />
     <div class="next-project-content">
       <p class="next-project-prefix">{{ t("next-project") }}:</p>
-      <h3 class="next-project-title">{{ project.title }}</h3>
+      <h2 class="next-project-title">{{ project.title }}</h2>
     </div>
     <ArrowRight class="next-project-arrow" />
   </div>

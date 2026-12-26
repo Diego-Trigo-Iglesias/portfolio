@@ -61,12 +61,16 @@ void wrapperRef;
     position: absolute;
     padding-bottom: 3px;
     padding-right: var(--line-length);
-    width: 240px;
+    width: 300px;
     max-width: calc(var(--svw) * 30);
     transform: translate(-100%, -50%);
   }
   @include mixins.landscape-large {
-    width: 240px;
+    width: 300px;
+  }
+  /* Phones in landscape have no room for this box above the description. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    display: none;
   }
   &::after,
   &::before {
@@ -119,13 +123,12 @@ void wrapperRef;
     align-items: center;
     gap: var(--space-xs);
     flex-direction: row;
-    height: var(--icon-size-sm);
     max-width: 100%;
   }
   &-icon {
     width: var(--icon-size-xxs);
     transform: translateY(-1px);
-    --icon-color: var(--color-white-400);
+    --icon-color: var(--color-darkest);
     @include mixins.mq("md") {
       width: var(--icon-size-xs);
     }

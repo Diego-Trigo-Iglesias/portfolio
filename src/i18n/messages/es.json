@@ -1,0 +1,197 @@
+{
+  "ui": {
+    "meta-title": "Diego Trigo Iglesias - Desarrollador Full-Stack",
+    "meta-description": "Desarrollador Full-Stack en Moaña, Galicia. Vue.js, React, TypeScript, Java Spring Boot y Node.js. Experiencia en Inditex, sanidad, banca e industria.",
+    "about": "Sobre mí",
+    "about-tagline": "Creo aplicaciones web modernas y escalables: interfaces con Vue.js y React, y backend robusto con Java Spring Boot y Node.js.",
+    "back-to-home": "Volver al inicio",
+    "back-to-top": "Volver arriba",
+    "contact": "Contacto",
+    "contact-intro": "¿Tienes un proyecto o una vacante? Escríbeme y hablamos.",
+    "get-in-touch": "Hablemos",
+    "job-title": "Desarrollador Full-Stack",
+    "lets-work-together": "Trabajemos juntos",
+    "location": "Moaña, Pontevedra",
+    "main-navigation": "Secciones",
+    "next-project": "Siguiente proyecto",
+    "projects": "Proyectos",
+    "more-projects": "Más proyectos",
+    "project-not-found": "Este proyecto no existe",
+    "scene-description": "Ilustración 3D de Diego sentado en su escritorio frente a dos pantallas",
+    "selected": "Destacados",
+    "services": "Habilidades",
+    "source-code": "Ver código",
+    "live-view": "Ver demo",
+    "experience": "Experiencia",
+    "education": "Formación",
+    "certifications": "Certificaciones",
+    "privacy": "Privacidad",
+    "legal": "Aviso legal",
+    "credits": "Concepto y escena 3D originales de",
+    "language": "Idioma",
+    "go-to": "Ir a"
+  },
+  "skills": ["React & Next.js", "Vue 3 & Angular", "Java Spring Boot", "Node.js y APIs REST", "Docker y Kubernetes"],
+  "experience": [
+    {
+      "company": "FishFarmFeeder",
+      "role": "Full-Stack Developer + IoT",
+      "period": "Jul 2025 — Presente",
+      "description": [
+        "App web full-stack con Vue.js, React, TypeScript y Node.js para gestión inteligente de alimentación en piscifactorías.",
+        "Dashboard con visualización de datos en tiempo real y métricas de rendimiento productivo.",
+        "Integración de sensores IoT y sistemas de alimentación automatizada via API REST."
+      ],
+      "technologies": ["Vue.js", "React", "TypeScript", "Node.js", "MongoDB", "Docker", "IoT"]
+    },
+    {
+      "company": "Bahía Software",
+      "role": "Full-Stack Developer",
+      "period": "Nov 2024 — Jun 2025",
+      "description": [
+        "Desarrollo de aplicaciones web con Vue.js, TypeScript y Spring Boot para el sector sanitario.",
+        "APIs RESTful y microservicios con Node.js y Spring Boot.",
+        "Bases de datos SQL y NoSQL, despliegue en entornos cloud."
+      ],
+      "technologies": ["Vue.js", "TypeScript", "Node.js", "Spring Boot", "PostgreSQL"]
+    },
+    {
+      "company": "Corunet / Inditex",
+      "role": "Full-Stack Developer",
+      "period": "Oct 2021 — Oct 2024",
+      "description": [
+        "Desarrollo full-stack de aplicaciones críticas para Inditex con Vue.js, TypeScript y Java Spring Boot.",
+        "Arquitectura de microservicios, APIs REST en entornos cloud de alta disponibilidad.",
+        "Optimización de rendimiento, testing automatizado, CI/CD y despliegue continuo."
+      ],
+      "technologies": ["Vue.js", "TypeScript", "Java", "Spring Boot", "Oracle", "Cloud"]
+    },
+    {
+      "company": "Viewnext",
+      "role": "Full-Stack Developer",
+      "period": "Sep 2020 — Sep 2021",
+      "description": [
+        "Aplicaciones web para el sector bancario con Java Spring Boot en el backend.",
+        "Implementación de pruebas automatizadas, pipelines CI/CD y despliegue continuo.",
+        "Migraciones tecnológicas y refactorización de sistemas legacy."
+      ],
+      "technologies": ["Java", "Spring Boot", "PostgreSQL", "Jenkins", "Git"]
+    },
+    {
+      "company": "Coremain",
+      "role": "Desarrollador en prácticas",
+      "period": "Abr 2020 — Ago 2020",
+      "description": [
+        "Formación en desarrollo web full-stack con JavaScript, HTML/CSS y Java.",
+        "Colaboración en proyectos reales con metodologías ágiles."
+      ],
+      "technologies": ["JavaScript", "Java", "HTML/CSS", "Git"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Aula Estudio",
+      "degree": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",
+      "period": "2018 — 2020"
+    },
+    {
+      "institution": "Aula Estudio",
+      "degree": "Técnico en Sistemas Microinformáticos y Redes (SMR)",
+      "period": "2016 — 2018"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Vercel AI SDK Certification",
+      "issuer": "Vercel",
+      "date": "2025"
+    },
+    {
+      "title": "Anthropic Claude Prompt Engineering",
+      "issuer": "Anthropic",
+      "date": "2025"
+    },
+    {
+      "title": "IBM SkillsBuild — Python for Data Science",
+      "issuer": "IBM",
+      "date": "2024"
+    },
+    {
+      "title": "Método Formación — Desarrollo Web Avanzado",
+      "issuer": "Método Formación",
+      "date": "2023"
+    }
+  ],
+  "projects": {
+    "casa-3d": {
+      "summary": "Un salón realista que se explora desde el navegador, con materiales PBR y luz de día o de noche.",
+      "description": [
+        "Salón interactivo en tiempo real hecho con Three.js y TypeScript. Cada objeto se puede seleccionar para verlo de cerca, y la iluminación cambia entre el día y la noche.",
+        "Los modelos, de Poly Haven y con licencia CC0, se comprimen con meshopt y WebP. La calidad se ajusta al dispositivo para que funcione también en el móvil."
+      ]
+    },
+    "motor-rpg": {
+      "summary": "Juego de rol por turnos en .NET con sprites pixel art. Se juega en el navegador con WebAssembly.",
+      "description": [
+        "Juego de rol por turnos escrito en C#. El núcleo del combate está separado de la interfaz, así que el mismo motor mueve la versión de escritorio, con Raylib, y la versión web, con Blazor WebAssembly.",
+        "Tiene seis localizaciones, clases de personaje, inventario de pociones, guardado de partida y tests con xUnit."
+      ]
+    },
+    "cr-chapela-web": {
+      "summary": "Web de un club de remo: historia, equipo, calendario, resultados y tienda.",
+      "description": [
+        "Web del Club de Remo Chapela, hecha con React y React Router. Reúne la historia del club, el equipo, el calendario de regatas, los resultados y la tienda.",
+        "La galería se conecta a Firebase Storage y la web está publicada en Netlify."
+      ]
+    },
+    "coin-finder": {
+      "summary": "Sube fotos de monedas, analízalas y guarda tu colección.",
+      "description": [
+        "Aplicación para coleccionistas: sube la foto de una moneda, la compara con las que ya tienes y la guarda en tu colección.",
+        "Hecha con Astro y React, con acceso mediante Clerk, base de datos libSQL y procesado de imagen con Sharp. Está desplegada en Vercel y requiere iniciar sesión."
+      ]
+    },
+    "mi-chatbot": {
+      "summary": "Chat con backend en Spring Boot y frontend en Vue, conectado a la API de OpenAI.",
+      "description": [
+        "Aplicación full-stack: una API en Spring Boot recibe los mensajes, consulta la API de OpenAI y devuelve la respuesta a una interfaz de chat hecha con Vue y TypeScript."
+      ]
+    },
+    "iot-sensor-simulator": {
+      "summary": "Flujo de Node-RED que simula sensores de acuicultura y los publica en una API.",
+      "description": [
+        "Genera lecturas simuladas de oxígeno, temperatura, pH, conductividad, turbidez y salinidad, las agrupa por piscinas y las expone en una pequeña API HTTP para consultarlas desde la red local."
+      ]
+    },
+    "task-manager": {
+      "summary": "Lista de tareas con fecha y hora, hecha con Vue 3 y Pinia.",
+      "description": [
+        "Lista de tareas en Vue 3 y TypeScript con el estado en Pinia. Permite añadir tareas con fecha y hora, marcarlas como completadas y borrarlas."
+      ]
+    },
+    "star-wars-app": {
+      "summary": "Personajes de Star Wars con paginación y ficha de detalle, desde la API SWAPI.",
+      "description": [
+        "Aplicación en React que consulta la API SWAPI y muestra los personajes en tarjetas, con paginación, estados de carga y error, y una página de detalle por personaje."
+      ]
+    },
+    "react-k8s-demo": {
+      "summary": "Práctica de despliegue: una app React en Kubernetes con Docker y Minikube.",
+      "description": [
+        "Práctica de contenedores: una página React mínima empaquetada con Docker y desplegada en un clúster local de Minikube con sus manifiestos de Deployment y Service."
+      ]
+    },
+    "vue-slot-machine": {
+      "summary": "Máquina tragaperras con presupuesto y premios, hecha con Vue.",
+      "description": [
+        "Máquina tragaperras en Vue y CSS: cada tirada descuenta del presupuesto y las combinaciones tienen premio."
+      ]
+    },
+    "vue-drag-and-drop": {
+      "summary": "Listas con elementos que se arrastran de una a otra, en Vue 3.",
+      "description": [
+        "Práctica con la API nativa de arrastrar y soltar en Vue 3 y TypeScript: se crean elementos y se mueven entre listas."
+      ]
+    }
+  }
+}

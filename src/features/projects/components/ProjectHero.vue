@@ -1,47 +1,29 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import Tag from "../../../components/Tag.vue";
-import Button from "../../../components/Button.vue";
-import FormattedText from "../../../components/FormattedText.vue";
-import { t } from "../../../i18n/utils/translate";
-import Link from "../../../components/Link.vue";
-import { projectId } from "../../../composables/useRouteObserver";
-import { ref, watch } from "vue";
-import type { ProjectContent } from "../../../content/types";
+import ProjectLinks from "./ProjectLinks.vue";
+import { messages } from "../../../i18n/store";
 
-const { content } = defineProps<{ content: ProjectContent }>();
+import type { Project } from "../../../content/projects";
 
-const animationKey = ref(0);
-
-watch(projectId, () => {
-  animationKey.value++;
-});
+const { project } = defineProps<{ project: Project }>();
+const description = computed(() => messages.value?.projects[project.slug].description);
 </script>
 
 <template>
   <div class="project-hero grid">
     <div class="project-hero-top">
       <div class="project-hero-title-wrapper">
-        <h1 class="project-hero-title" :key="animationKey">{{ content.title }}</h1>
+        <h1 class="project-hero-title" :key="project.slug">{{ project.title }}</h1>
       </div>
       <div class="project-hero-tags">
-        <Tag v-for="tag in content.tags" :key="tag" :variant="tag" />
+        <Tag v-for="tag in project.tags" :key="tag" :variant="tag" />
       </div>
     </div>
-    <p class="project-hero-description"><FormattedText :text="content.description ?? ''" /></p>
-    <div class="project-hero-buttons">
-      <Link v-if="content.live" :href="content.live" external class="project-hero-button" data-cursor="arrow-external">
-        <Button renderAs="div" variant="accent" class="children-unclickable">{{ t("live-view") }}</Button>
-      </Link>
-      <Link
-        v-if="content.source"
-        :href="content.source"
-        external
-        class="project-hero-button"
-        data-cursor="arrow-external"
-      >
-        <Button renderAs="div" variant="border" class="children-unclickable">{{ t("source-code") }}</Button>
-      </Link>
+    <div class="project-hero-description">
+      <p v-for="paragraph in description" :key="paragraph">{{ paragraph }}</p>
     </div>
+    <ProjectLinks :project="project" class="project-hero-buttons" />
   </div>
 </template>
 
@@ -54,19 +36,11 @@ watch(projectId, () => {
     padding-bottom: 64px;
   }
 
-  &-button {
-    flex: 0.5;
-    @include mixins.mq("md") {
-      width: fit-content;
-    }
-  }
-
   &-buttons {
     grid-row: 3;
     grid-column: 1 / 13;
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: var(--space-sm);
     margin-top: var(--space-md);
     width: 100%;
@@ -117,6 +91,9 @@ watch(projectId, () => {
   }
 
   &-description {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
     color: var(--color-text-400);
     line-height: var(--line-height-copy);
     grid-column: 1 / 13;

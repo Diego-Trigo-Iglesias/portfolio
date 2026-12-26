@@ -1,101 +1,45 @@
-import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { SRGBColorSpace, TextureLoader } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import EventEmitter from "./EventEmitter";
 import { sources } from "../sources";
 
 import type { Texture } from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import type { Source } from "../sources";
 
-const isProd = import.meta.env.PROD;
+type Resource = Texture | GLTF;
 
-type ResourceType = Texture | GLTF;
-
-class Resources extends EventEmitter<{
-  ready: void;
-  progress: number;
-}> {
-  toLoad = sources.length;
+class Resources extends EventEmitter<{ ready: void }> {
   isReady = false;
-  loaded = 0;
-  items: Record<string, ResourceType> = {};
+  /** Only holds resources that did load; consumers must handle a missing one. */
+  items: Partial<Record<string, Resource>> = {};
+  failed = new Set<string>();
 
-  loaders: {
-    gltfLoader: GLTFLoader;
-    textureLoader: TextureLoader;
-    fontLoader: FontLoader;
-  };
+  private gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  private textureLoader = new TextureLoader();
 
-  constructor() {
-    super();
-
-    this.loaders = {
-      gltfLoader: new GLTFLoader(),
-      textureLoader: new TextureLoader(),
-      fontLoader: new FontLoader(),
-    };
+  async startLoading() {
+    await Promise.all(sources.map((source) => this.load(source)));
+    this.isReady = true;
+    this.emit("ready");
   }
 
-  startLoading() {
-    if (this.isReady) return;
-
-    // No resources to load -> emit ready immediately
-    if (this.toLoad === 0) {
-      this.isReady = true;
-      this.emit("progress", 1);
-      this.emit("ready");
-      return;
-    }
-
-    for (const source of sources) {
+  private async load(source: Source) {
+    try {
       if (source.type === "gltfModel") {
-        this.loaders.gltfLoader.load(
-          source.path,
-          (file) => {
-            this.sourceLoaded(source, file);
-          },
-          undefined,
-          (error) => {
-            this.log(`Failed to load ${source.path}: ${JSON.stringify(error)}`);
-            this.sourceLoaded(source, null as unknown as ResourceType);
-          },
-        );
-      } else if (source.type === "texture") {
-        this.loaders.textureLoader.load(
-          source.path,
-          (file: Texture) => {
-            file.colorSpace = SRGBColorSpace;
-            this.sourceLoaded(source, file);
-          },
-          undefined,
-          (error) => {
-            this.log(`Failed to load ${source.path}: ${JSON.stringify(error)}`);
-            this.sourceLoaded(source, null as unknown as ResourceType);
-          },
-        );
+        this.items[source.name] = await this.gltfLoader.loadAsync(source.path);
+        return;
       }
+      const texture = await this.textureLoader.loadAsync(source.path);
+      texture.colorSpace = SRGBColorSpace;
+      this.items[source.name] = texture;
+    } catch (error) {
+      this.failed.add(source.name);
+      console.error(`[resources] Could not load ${source.path}`, error);
     }
-  }
-
-  sourceLoaded(source: { name: string; type: string; path: string }, file: ResourceType) {
-    this.items[source.name] = file;
-
-    this.loaded++;
-
-    this.emit("progress", this.loaded / this.toLoad);
-
-    if (this.loaded === this.toLoad) {
-      this.isReady = true;
-      this.emit("ready");
-      this.log("All resources loaded");
-    }
-  }
-
-  log(message: string) {
-    if (isProd) return;
-    console.log(`[Resources] ${message}`);
   }
 }
 
 export const resources = new Resources();
-resources.startLoading();
+void resources.startLoading();

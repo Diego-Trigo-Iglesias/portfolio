@@ -14,18 +14,16 @@ import { preloaderVisible } from "../../../composables/usePreloader";
 import { projectId, projectVisible } from "../../../composables/useRouteObserver";
 import { isTransitioning } from "../../../composables/useProjectTransition";
 import { renderer } from "../../../three/core/renderer";
+import { t } from "../../../i18n/utils/translate";
 import { useHomeScene } from "../composables/useHomeScene";
 import { useHomeScroll } from "../composables/useHomeScroll";
-import { useHomeContact } from "../composables/useHomeContact";
 
 const projectsLoaded = ref(false);
 const aboutSpacerRef = ref<HTMLElement | null>(null);
-const { threeCanvasRef, threeInitialized, initScene, destroyScene } = useHomeScene();
+const { threeCanvasRef, threeInitialized, sceneReady, initScene, destroyScene } = useHomeScene();
 void threeCanvasRef;
 const { introRef, isStickyVisible } = useHomeScroll(projectsLoaded);
 void introRef;
-const { contactRef, contactBottom } = useHomeContact();
-void contactRef;
 
 const handleProjectsLoaded = () => {
   projectsLoaded.value = true;
@@ -34,7 +32,7 @@ onMounted(() => initScene());
 onUnmounted(() => destroyScene());
 
 watchEffect((onInvalidate) => {
-  if (projectsLoaded && threeInitialized && !preloaderVisible.value) {
+  if (projectsLoaded.value && threeInitialized.value && !preloaderVisible.value) {
     animations.init();
     onInvalidate(() => animations.destroy());
   }
@@ -53,12 +51,13 @@ watch(projectVisible, (v) => renderer.setIsActive(!v), { immediate: true });
     <ScrollIcon />
     <Layout>
       <div ref="introRef" class="intro-wrapper">
-        <div
-          class="intro-sticky"
-          :class="{ 'intro-sticky-visible': isStickyVisible }"
-          :style="{ '--contact-bottom': `${contactBottom}px` }"
-        >
-          <canvas ref="threeCanvasRef" :class="['three-canvas', { 'three-canvas-contact': !isStickyVisible }]" />
+        <div class="intro-sticky" :class="{ 'intro-sticky-visible': isStickyVisible }">
+          <canvas
+            ref="threeCanvasRef"
+            role="img"
+            :aria-label="t('scene-description')"
+            :class="['three-canvas', { 'three-canvas-ready': sceneReady }]"
+          />
           <div :class="{ 'intro-about-hidden': !isStickyVisible }"><About :spacer-ref="aboutSpacerRef" /></div>
         </div>
         <Hero class="intro-hero" id="hero" />
@@ -67,7 +66,7 @@ watch(projectVisible, (v) => renderer.setIsActive(!v), { immediate: true });
       </div>
       <CvSections />
       <Projects id="projects" @loaded="handleProjectsLoaded" />
-      <div ref="contactRef" class="home-contact"><Contact id="contact" v-if="projectsLoaded" /></div>
+      <Contact id="contact" />
       <Footer :withSocial="false" />
     </Layout>
   </div>
@@ -82,14 +81,11 @@ watch(projectVisible, (v) => renderer.setIsActive(!v), { immediate: true });
   width: 100%;
   height: 100%;
   overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
 }
-.three-canvas-contact {
-  position: absolute;
-  bottom: var(--contact-bottom);
-  left: 0;
-  width: 100%;
-  height: calc(var(--lvh) * 100);
-  max-height: calc(var(--lvh) * 100);
+.three-canvas-ready {
+  opacity: 1;
 }
 .home-wrapper {
   transform-origin: center center;
@@ -99,11 +95,6 @@ watch(projectVisible, (v) => renderer.setIsActive(!v), { immediate: true });
 }
 .home-wrapper-in {
   animation: home-wrapper-in var(--transition-route-duration) var(--transition-route-ease);
-}
-.home-contact {
-  width: 100%;
-  min-height: calc(var(--lvh) * 100);
-  max-height: calc(var(--lvh) * 100);
 }
 .about-spacer {
   max-height: calc(var(--lvh) * 250);
@@ -136,7 +127,6 @@ watch(projectVisible, (v) => renderer.setIsActive(!v), { immediate: true });
   min-height: calc(var(--lvh) * 100);
   overflow: hidden;
   display: flex;
-  align-items: center;
   justify-content: center;
 }
 .intro-wrapper-spacer {
