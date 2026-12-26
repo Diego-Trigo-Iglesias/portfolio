@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useAttrs } from "vue";
 import { useRouter } from "../composables/useRouter";
+import { toBrowserPath } from "../utils/paths";
 
 const attrs = useAttrs();
 const router = useRouter();
@@ -55,7 +56,7 @@ const handleClick = (event: MouseEvent) => {
     <slot></slot>
   </component>
 
-  <component v-else :is="props.renderAs || 'a'" :href="resolvedTo" @click="handleClick" v-bind="attrs">
+  <component v-else :is="props.renderAs || 'a'" :href="toBrowserPath(resolvedTo)" @click="handleClick" v-bind="attrs">
     <slot></slot>
   </component>
 </template>

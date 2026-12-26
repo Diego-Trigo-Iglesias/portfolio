@@ -8,21 +8,32 @@ import gsap from "gsap";
 import { scene } from "../core/scene";
 import { renderer } from "../core/renderer";
 import { resources } from "../../utils/resources";
-import { getRoomMaterial, getDesktopMaterial, getAvatarMaterial } from "../common/materials";
+import { getRoomMaterial, getDesktopMaterial, getAvatarMaterial, setFaceFrame } from "../common/materials";
 import { isFeatureEnabled } from "../../utils/features";
+import { prefersReducedMotion } from "../../utils/motion";
 
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 let container: THREE.Group | null = null;
 let mixer: THREE.AnimationMixer | null = null;
 let ticker: (() => void) | null = null;
-const clock = new THREE.Clock();
+let blink: gsap.core.Tween | null = null;
+
+const scheduleBlink = () => {
+  blink = gsap.delayedCall(gsap.utils.random(2.5, 5.5), () => {
+    setFaceFrame("closed");
+    blink = gsap.delayedCall(0.12, () => {
+      setFaceFrame("open");
+      scheduleBlink();
+    });
+  });
+};
 
 /* ------------------------------------------------------------------ */
 /*  Room — baked texture applied to every mesh (no lights)             */
 /* ------------------------------------------------------------------ */
 function setupRoom(group: THREE.Group) {
-  const roomGltf = resources.items["room"] as GLTF;
+  const roomGltf = resources.items["room"] as GLTF | undefined;
   if (!roomGltf?.scene) return;
 
   const room = roomGltf.scene;
@@ -50,7 +61,7 @@ function setupRoom(group: THREE.Group) {
 /*  Avatar — matcap materials by mesh name + idle animation            */
 /* ------------------------------------------------------------------ */
 function setupAvatar(group: THREE.Group) {
-  const avatarGltf = resources.items["avatar"] as GLTF;
+  const avatarGltf = resources.items["avatar"] as GLTF | undefined;
   if (!avatarGltf?.scene) return;
 
   const avatar = avatarGltf.scene;
@@ -79,7 +90,11 @@ function setupAvatar(group: THREE.Group) {
       idle.reset().fadeIn(0.6).play();
     };
 
-    if (isFeatureEnabled("introWave") && waveClip) {
+    if (prefersReducedMotion()) {
+      mixer.clipAction(idleClip).play();
+      mixer.update(0);
+      mixer.timeScale = 0;
+    } else if (isFeatureEnabled("introWave") && waveClip) {
       const wave = mixer.clipAction(waveClip);
       wave.setLoop(THREE.LoopOnce, 1);
       wave.clampWhenFinished = true;
@@ -110,19 +125,21 @@ const init = () => {
   setupRoom(container);
   setupAvatar(container);
 
-  clock.start();
   ticker = () => {
     if (mixer) {
-      const delta = Math.min(clock.getDelta(), 0.1); // Cap a 100ms para evitar saltos
-      mixer.update(delta);
+      // Capped at 100 ms so that the pose does not jump after a pause.
+      mixer.update(Math.min(gsap.ticker.deltaRatio(60) / 60, 0.1));
     }
   };
   gsap.ticker.add(ticker);
+  if (!prefersReducedMotion()) scheduleBlink();
 
   renderer.compile();
 };
 
 const destroy = () => {
+  blink?.kill();
+  blink = null;
   if (ticker) {
     gsap.ticker.remove(ticker);
     ticker = null;

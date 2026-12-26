@@ -8,6 +8,8 @@ import { useAgent } from "../../../composables/useAgent";
 export function useHomeScene() {
   const threeCanvasRef = ref<HTMLCanvasElement | null>(null);
   const threeInitialized = ref(false);
+  /** The canvas fades in when this turns true; it never does without WebGL. */
+  const sceneReady = ref(false);
   const isHoveringObject3D = ref(false);
   const { isTouch } = useAgent();
 
@@ -24,7 +26,7 @@ export function useHomeScene() {
 
   const initScene = () => {
     if (threeCanvasRef.value && !threeInitialized.value) {
-      three.init(threeCanvasRef.value);
+      three.init(threeCanvasRef.value, () => (sceneReady.value = true));
       threeInitialized.value = true;
     }
     renderer.setIsActive(true);
@@ -41,6 +43,7 @@ export function useHomeScene() {
   return {
     threeCanvasRef,
     threeInitialized,
+    sceneReady,
     isHoveringObject3D,
     initScene,
     destroyScene,

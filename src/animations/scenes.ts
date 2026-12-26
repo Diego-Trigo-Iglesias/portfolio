@@ -5,8 +5,6 @@ export const sceneWeights = {
   about: 0,
   "about-1": 0,
   "about-2": 0,
-  projects: 0,
-  contact: 0,
 };
 
 const sceneWeightKeys = Object.keys(sceneWeights);
@@ -29,10 +27,6 @@ export const sceneWeightsInOut = {
     out: 0,
   },
   "about-2": {
-    in: 0,
-    out: 0,
-  },
-  contact: {
     in: 0,
     out: 0,
   },

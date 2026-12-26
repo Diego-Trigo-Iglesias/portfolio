@@ -1,47 +1,32 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
-import { transitions } from "../../../animations";
 import { t } from "../../../i18n/utils/translate";
 import Social from "../../../components/Social.vue";
-
-const contactElement = ref<HTMLElement | null>(null);
-
-onMounted(() => {
-  if (contactElement.value) {
-    transitions.contact.setup(contactElement.value);
-  }
-});
-
-onUnmounted(() => {
-  transitions.contact.destroy();
-});
+import { mail } from "../../../content/social";
 </script>
 
 <template>
-  <div class="contact grid" ref="contactElement">
+  <section class="contact grid" aria-labelledby="contact-title">
     <div class="contact-content">
-      <h2 class="contact-title">{{ t("lets-work-together") }}</h2>
+      <h2 id="contact-title" class="contact-title">{{ t("lets-work-together") }}</h2>
+      <p class="contact-intro">{{ t("contact-intro") }}</p>
+      <a :href="mail.url" class="contact-mail">{{ mail.address }}</a>
       <Social variant="background" />
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped lang="scss">
 .contact {
   width: 100%;
   max-width: calc(var(--svw) * 100);
-  overflow: hidden;
-  min-height: calc(var(--lvh) * 100);
-  padding: var(--space-outer);
-  padding-top: var(--space-lg);
+  padding: 96px var(--space-outer);
 
   @include mixins.mq("md") {
-    padding-top: var(--space-xxl);
+    padding-block: 144px;
   }
 
   &-content {
     position: relative;
-    padding-top: var(--space-md);
     grid-column: 1 / 13;
     display: flex;
     flex-direction: column;
@@ -53,14 +38,29 @@ onUnmounted(() => {
     }
 
     @include mixins.mq("md") {
-      gap: var(--space-xl);
-      grid-column: 1 / 6;
-      padding-top: var(--space-lg);
+      gap: var(--space-lg);
+      grid-column: 1 / 9;
     }
 
     @include mixins.mq("lg") {
-      grid-column: 2 / 6;
+      grid-column: 2 / 9;
     }
+  }
+
+  &-intro {
+    font-size: var(--font-size-xl);
+    line-height: 1.5;
+    color: var(--color-text-300);
+  }
+
+  &-mail {
+    width: fit-content;
+    padding: 10px 0;
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    overflow-wrap: anywhere;
   }
 
   &-title {

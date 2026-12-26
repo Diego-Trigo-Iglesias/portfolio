@@ -3,7 +3,7 @@ import Button from "./Button.vue";
 import Logo from "./Logo.vue";
 import { t } from "../i18n/utils/translate";
 import { projectId } from "../composables/useRouteObserver";
-import { social } from "../content/social";
+import { mail } from "../content/social";
 import ButtonRound from "./ButtonRound.vue";
 import ArrowRight from "./icons/ArrowRight.vue";
 import { useHeaderNav } from "./header/useHeaderNav";
@@ -23,7 +23,10 @@ const { scrolledPastHeroVisible, handleBackToTop, handleBackClick, classNames, g
         <ArrowRight class="header-back-icon" />
       </ButtonRound>
     </div>
-    <div
+    <button
+      type="button"
+      :aria-label="t('back-to-top')"
+      :tabindex="scrolledPastHeroVisible && projectId === null ? 0 : -1"
       :class="{
         'header-logo': true,
         'header-logo-isProjectPage': projectId !== null,
@@ -34,17 +37,9 @@ const { scrolledPastHeroVisible, handleBackToTop, handleBackClick, classNames, g
       data-cursor="circle-white"
     >
       <Logo class="header-logo-image" />
-    </div>
+    </button>
     <div class="header-right">
-      <Button
-        renderAs="a"
-        variant="accent"
-        :aria-label="t('get-in-touch')"
-        :href="social.find((item) => item.name === 'mail')?.url ?? ''"
-        external
-        :class="getInTouchClassNames"
-        data-cursor="circle-white"
-      >
+      <Button renderAs="a" variant="accent" :href="mail.url" :class="getInTouchClassNames" data-cursor="circle-white">
         {{ t("get-in-touch") }}
       </Button>
     </div>
@@ -111,13 +106,6 @@ const { scrolledPastHeroVisible, handleBackToTop, handleBackClick, classNames, g
       right: calc(var(--space-outer) - 4px);
     }
   }
-  &-music-toggle {
-    display: flex;
-  }
-  &-dark {
-    color: var(--color-white-400);
-    --icon-color: var(--color-white-400);
-  }
   &-get-in-touch {
     display: none;
     @include mixins.mq("md") {
@@ -125,16 +113,18 @@ const { scrolledPastHeroVisible, handleBackToTop, handleBackClick, classNames, g
     }
   }
   &-logo {
-    cursor: pointer;
-    display: flex;
+    display: none;
     gap: var(--space-xs);
     transition: color 0.2s ease-in-out;
     opacity: var(--scrolled);
     pointer-events: none;
+    border: none;
+    background: none;
     &-clickable {
       pointer-events: all;
     }
     @include mixins.mq("md") {
+      display: flex;
       gap: var(--space-sm);
     }
     &-isProjectPage {
