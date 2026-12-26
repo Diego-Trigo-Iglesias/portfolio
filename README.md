@@ -2,67 +2,52 @@
 
 [![Deploy](https://github.com/Diego-Trigo-Iglesias/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/Diego-Trigo-Iglesias/portfolio/actions/workflows/deploy.yml)
 
-Portfolio personal, en español e inglés, con una escena 3D que acompaña el recorrido.
+Portfolio personal, en español e inglés. Un banco de 6500 peces en 3D nada junto y cambia de figura al recorrer la página: un pez gigante, una corriente de datos, un remolino y un saludo.
 
 **[Ver la web](https://diego-trigo-iglesias.github.io/portfolio/)**
 
-![Portada del portfolio](public/meta/og.jpg)
+![Portada del portfolio](public/og.jpg)
 
 ## Tecnologías
 
-Vue 3, TypeScript, Vite, Three.js, GSAP, Lenis y SCSS. Se publica en GitHub Pages con GitHub Actions.
+HTML, CSS y JavaScript, con [Three.js](https://threejs.org) para la escena 3D y esbuild para empaquetarla. Los modelos, los shaders, las letras y el logo están hechos para esta web. Se publica en GitHub Pages con GitHub Actions.
 
 ## Desarrollo
 
-Requiere Node.js 22.12 o superior.
+Requiere Node.js 22 o superior.
 
 ```bash
 npm install
 npm run dev
 ```
 
-| Comando           | Qué hace                                 |
-| ----------------- | ---------------------------------------- |
-| `npm run build`   | Comprueba los tipos y compila en `dist/` |
-| `npm run preview` | Sirve la versión compilada               |
-| `npm test`        | Ejecuta los tests                        |
-| `npm run format`  | Da formato al código                     |
+| Comando         | Qué hace                                             |
+| --------------- | ---------------------------------------------------- |
+| `npm run dev`   | Genera la web y la sirve en `localhost:3000`         |
+| `npm run build` | Genera la web en `dist/`                             |
+| `npm test`      | Comprueba los textos, los enlaces y las dependencias |
 
-Cada envío a `main` pasa los tests y se publica.
+Cada envío a `main` se publica.
 
 ## Estructura
 
 ```
-src/
-├── content/      Proyectos y datos de contacto
-├── features/     Portada y ficha de proyecto
-├── components/   Componentes compartidos
-├── three/        Escena 3D
-├── animations/   Cámara y animaciones de scroll
-├── i18n/         Textos de la web y del CV, un fichero por idioma
-└── utils/        Rutas, recursos y preferencias
+content/        Proyectos y textos, un fichero por idioma
+public/         Imágenes e iconos
+src/pages.js    Plantillas de las páginas
+src/styles.css  Estilos
+src/letters.js  Alfabeto de los títulos
+src/school.js   Escena 3D
 ```
 
-Todos los textos están en [`es.json`](src/i18n/messages/es.json) y [`en.json`](src/i18n/messages/en.json): si falta uno en algún idioma, fallan la comprobación de tipos y los tests.
-
-Para añadir un proyecto, edita [`src/content/projects.ts`](src/content/projects.ts) y escribe sus textos en los dos idiomas. Los destacados necesitan una captura 16:9 en `public/projects`.
+Para añadir un proyecto, edita [`projects.js`](content/projects.js) y escribe sus textos en [`es.json`](content/es.json) y [`en.json`](content/en.json). Los destacados necesitan una captura 16:9 en `public/projects`.
 
 ## Comportamiento
 
-- La página se muestra en cuanto tiene los textos. La escena 3D carga aparte y, si el navegador no tiene WebGL, el resto funciona igual.
-- Con la preferencia de movimiento reducido no hay desplazamiento suave ni recorridos de cámara.
-- `404.html` permite abrir directamente enlaces como `/project/casa-3d`.
+- Los textos se ven al momento. La escena 3D carga después y, si el navegador no tiene WebGL, el resto funciona igual.
+- En un equipo lento, la escena baja sola el número de peces y la resolución.
+- Con la preferencia de movimiento reducido, los peces se quedan quietos y solo cambian de figura al avanzar.
 
-## Attribution
+## Licencia
 
-This project is inspired by the portfolio of **David Heckhoff** ([david-hckh.com](https://david-hckh.com)),  
-whose original code served as the architectural foundation.  
-A substantial transformation has been made: branding, content, 3D scene, projects, and over 80% of the codebase.
-
-Original concept by [David Heckhoff](https://david-hckh.com)
-
-## License
-
-Private project. Original code (c) David Heckhoff.  
-Transformations and original content (c) Diego Trigo Iglesias.  
-Personal and educational use.
+© Diego Trigo Iglesias. Three.js tiene licencia MIT.
