@@ -66,44 +66,24 @@ onMounted(() => emit("loaded"));
   }
 
   &-title {
-    position: relative;
-    padding-top: var(--space-md);
-    grid-column: 1 / 13;
-    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    grid-column: 1 / span 12;
 
-    @include mixins.mq("md") {
-      grid-column: 1 / 10;
-    }
-
-    @include mixins.mq("lg") {
-      grid-column: 1 / 8;
-    }
-
-    &-copy {
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      font-size: var(--font-size-title-md);
-      max-width: 100%;
-
-      @include mixins.mq("sm") {
-        font-size: var(--font-size-title-lg);
-      }
-
-      @include mixins.mq("xl") {
-        font-size: var(--font-size-title-xl);
-      }
+    @include mixins.mq("xl") {
+      grid-column: 2 / span 10;
     }
 
     &-banner {
-      position: absolute;
-      top: 0;
-      left: -8px;
-      transform: translate(0, -20%) rotate(-4deg);
+      transform: rotate(-3deg);
+    }
 
-      @include mixins.mq("lg") {
-        left: -16px;
-        transform: translate(0, -20%) rotate(-6deg);
-      }
+    &-copy {
+      font-size: clamp(2.25rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
     }
   }
 
@@ -113,7 +93,6 @@ onMounted(() => emit("loaded"));
       top: 0;
       left: 0;
       transform: translateY(-100%);
-      color: var(--color-beige-400);
       --icon-color: var(--color-beige-400);
     }
 
@@ -121,7 +100,6 @@ onMounted(() => emit("loaded"));
       position: absolute;
       bottom: 0;
       left: 0;
-      color: var(--color-background-400);
       --icon-color: var(--color-background-400);
     }
   }

@@ -78,17 +78,17 @@ export const projects: Project[] = [
     image: asset("projects/cr-chapela-web.webp"),
     featured: true,
     summary: {
-      es: "Web de un club de remo: historia, equipo, calendario, resultados, galería y tienda.",
-      en: "Website for a rowing club: history, team, calendar, results, gallery and shop.",
+      es: "Web de un club de remo: historia, equipo, calendario, resultados y tienda.",
+      en: "Website for a rowing club: history, team, calendar, results and shop.",
     },
     description: {
       es: [
-        "Web del Club de Remo Chapela, hecha con React y React Router. Reúne la historia del club, el equipo, el calendario de regatas, los resultados, la galería de fotos y la tienda.",
-        "Las imágenes de la galería se sirven desde Firebase Storage y la web está publicada en Netlify.",
+        "Web del Club de Remo Chapela, hecha con React y React Router. Reúne la historia del club, el equipo, el calendario de regatas, los resultados y la tienda.",
+        "La galería se conecta a Firebase Storage y la web está publicada en Netlify.",
       ],
       en: [
-        "Website for Club de Remo Chapela, built with React and React Router. It brings together the club's history, team, regatta calendar, results, photo gallery and shop.",
-        "Gallery images are served from Firebase Storage and the site is published on Netlify.",
+        "Website for Club de Remo Chapela, built with React and React Router. It brings together the club's history, team, regatta calendar, results and shop.",
+        "The gallery connects to Firebase Storage and the site is published on Netlify.",
       ],
     },
   },
