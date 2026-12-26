@@ -203,10 +203,10 @@
   ],
   "projects": {
     "casa-3d": {
-      "summary": "Un salón realista que se explora desde el navegador, con materiales PBR y luz de día o de noche.",
+      "summary": "Sube la foto de una habitación, conviértela en una sala 3D y decórala en el navegador.",
       "description": [
-        "Salón interactivo en tiempo real hecho con Three.js y TypeScript. Cada objeto se puede seleccionar para verlo de cerca, y la iluminación cambia entre el día y la noche.",
-        "Los modelos, de Poly Haven y con licencia CC0, se comprimen con meshopt y WebP. La calidad se ajusta al dispositivo para que funcione también en el móvil."
+        "A partir de una foto, un detector encuentra los muebles y la perspectiva de la pared da su sitio y sus medidas. Con eso se construye una sala parecida en 3D, con los colores de la foto, que se puede redecorar con alfombras, muebles y cuadros o ver en plano.",
+        "Hecho con Three.js y TypeScript, sin servidor: la foto no sale del dispositivo. Los muebles se generan con código, así que la primera visita descarga unos 200 KB, y la resolución se ajusta al equipo para que el movimiento sea fluido."
       ]
     },
     "motor-rpg": {
