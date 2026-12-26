@@ -31,13 +31,7 @@
     "language": "Idioma",
     "go-to": "Ir a"
   },
-  "skills": [
-    "React y Next.js",
-    "Vue.js y TypeScript",
-    "Node.js",
-    "PostgreSQL y Docker",
-    "IoT: Node-RED y MQTT"
-  ],
+  "skills": ["React y Next.js", "Vue.js y TypeScript", "Node.js", "PostgreSQL y Docker", "IoT: Node-RED y MQTT"],
   "experience": [
     {
       "company": "FishFarmFeeder",
