@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import vue from "@vitejs/plugin-vue";
 import { fileURLToPath, URL } from "node:url";
 
@@ -9,6 +9,9 @@ export default defineConfig({
     port: 3000,
     strictPort: true,
     host: true,
+  },
+  test: {
+    env: { BASE_URL: "/portfolio/" },
   },
   resolve: {
     extensions: [".js", ".jsx", ".ts", ".tsx", ".json"],
@@ -28,7 +31,7 @@ export default defineConfig({
     outDir: "./dist",
     sourcemap: false,
     emptyOutDir: true,
-    chunkSizeWarningLimit: 300,
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
         assetFileNames: "assets/[hash].[ext]",

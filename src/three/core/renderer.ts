@@ -48,7 +48,7 @@ const tick = () => {
   const shouldBeVisible = !camera.instance.position.equals(emptyVector) && isActive;
 
   if (canvas && shouldBeVisible !== visible) {
-    canvas.style.visibility = shouldBeVisible ? "visible" : "hidden";
+    canvas.style.visibility = shouldBeVisible ? "" : "hidden";
     visible = shouldBeVisible;
   }
 

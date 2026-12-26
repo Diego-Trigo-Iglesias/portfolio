@@ -29,7 +29,6 @@ export function useHomeScene() {
       three.init(threeCanvasRef.value, () => (sceneReady.value = true));
       threeInitialized.value = true;
     }
-    renderer.setIsActive(true);
     gsap.ticker.add(updateCursor);
   };
 
