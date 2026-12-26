@@ -10,7 +10,7 @@ export const useHeaderNav = () => {
   const { isFirstRoute } = useFirstRoute();
 
   const scrolledPastHeroVisible = ref(false);
-  useHeaderTheme({
+  const { isDarkTheme } = useHeaderTheme({
     onUpdate: (element, boundingClientRect, hasScrolledIntoView) => {
       if (!element || !boundingClientRect) {
         scrolledPastHeroVisible.value = false;
@@ -42,6 +42,7 @@ export const useHeaderNav = () => {
   }));
 
   return {
+    isDarkTheme,
     scrolledPastHeroVisible,
     handleBackToTop,
     handleBackClick,

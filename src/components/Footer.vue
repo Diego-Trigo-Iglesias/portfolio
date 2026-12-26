@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import Social from "./Social.vue";
-import LangSwitch from "./LangSwitch.vue";
 import NotchSection from "./NotchSection.vue";
 import ButtonRound from "./ButtonRound.vue";
 import ArrowRightLong from "./icons/ArrowRightLong.vue";
@@ -34,7 +33,6 @@ const { withSocial = true } = defineProps<Props>();
         <Social v-if="withSocial" />
         <div class="footer-top-links">
           <FooterLegal />
-          <LangSwitch />
         </div>
       </div>
       <FooterCredits />

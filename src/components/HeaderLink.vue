@@ -25,6 +25,13 @@ const props = defineProps<{
   transition: color 0.1s ease-in-out;
   font-size: var(--font-size-xs);
   width: 100px;
+  @media (max-width: 539px) {
+    /* Viewport minus margins, gap, bar padding and language switch (78px). */
+    width: min(100px, calc((100vw - var(--space-outer) * 2 - 92px) / 3));
+  }
+  @media (max-width: 359px) {
+    font-size: 10px;
+  }
   min-height: 44px;
   @include mixins.mq("md") {
     font-size: var(--font-size-md);

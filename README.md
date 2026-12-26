@@ -21,12 +21,12 @@ npm install
 npm run dev
 ```
 
-| Comando | Qué hace |
-| --- | --- |
-| `npm run build` | Comprueba los tipos y compila en `dist/` |
-| `npm run preview` | Sirve la versión compilada |
-| `npm test` | Ejecuta los tests |
-| `npm run format` | Da formato al código |
+| Comando           | Qué hace                                 |
+| ----------------- | ---------------------------------------- |
+| `npm run build`   | Comprueba los tipos y compila en `dist/` |
+| `npm run preview` | Sirve la versión compilada               |
+| `npm test`        | Ejecuta los tests                        |
+| `npm run format`  | Da formato al código                     |
 
 Cada envío a `main` pasa los tests y se publica.
 
@@ -34,16 +34,18 @@ Cada envío a `main` pasa los tests y se publica.
 
 ```
 src/
-├── content/      Proyectos, CV y datos de contacto
+├── content/      Proyectos y datos de contacto
 ├── features/     Portada y ficha de proyecto
 ├── components/   Componentes compartidos
 ├── three/        Escena 3D
 ├── animations/   Cámara y animaciones de scroll
-├── i18n/         Traducciones
+├── i18n/         Textos de la web y del CV, un fichero por idioma
 └── utils/        Rutas, recursos y preferencias
 ```
 
-Para añadir un proyecto, edita [`src/content/projects.ts`](src/content/projects.ts). Los destacados necesitan una captura 16:9 en `public/projects`.
+Todos los textos están en [`es.json`](src/i18n/messages/es.json) y [`en.json`](src/i18n/messages/en.json): si falta uno en algún idioma, fallan la comprobación de tipos y los tests.
+
+Para añadir un proyecto, edita [`src/content/projects.ts`](src/content/projects.ts) y escribe sus textos en los dos idiomas. Los destacados necesitan una captura 16:9 en `public/projects`.
 
 ## Comportamiento
 

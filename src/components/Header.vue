@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Button from "./Button.vue";
+import LangSwitch from "./LangSwitch.vue";
 import Logo from "./Logo.vue";
 import { t } from "../i18n/utils/translate";
 import { projectId } from "../composables/useRouteObserver";
@@ -7,7 +8,8 @@ import { mail } from "../content/social";
 import ButtonRound from "./ButtonRound.vue";
 import ArrowRight from "./icons/ArrowRight.vue";
 import { useHeaderNav } from "./header/useHeaderNav";
-const { scrolledPastHeroVisible, handleBackToTop, handleBackClick, classNames, getInTouchClassNames } = useHeaderNav();
+const { isDarkTheme, scrolledPastHeroVisible, handleBackToTop, handleBackClick, classNames, getInTouchClassNames } =
+  useHeaderNav();
 </script>
 <template>
   <header :class="classNames">
@@ -42,6 +44,7 @@ const { scrolledPastHeroVisible, handleBackToTop, handleBackClick, classNames, g
       <Button renderAs="a" variant="accent" :href="mail.url" :class="getInTouchClassNames" data-cursor="circle-white">
         {{ t("get-in-touch") }}
       </Button>
+      <LangSwitch :is-dark-theme="isDarkTheme && projectId === null" />
     </div>
   </header>
 </template>
@@ -101,14 +104,10 @@ const { scrolledPastHeroVisible, handleBackToTop, handleBackClick, classNames, g
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-
-    @media (max-width: 399px) {
-      right: calc(var(--space-outer) - 4px);
-    }
   }
   &-get-in-touch {
     display: none;
-    @include mixins.mq("md") {
+    @include mixins.mq("lg") {
       display: flex;
     }
   }

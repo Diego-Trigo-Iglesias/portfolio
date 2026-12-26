@@ -1,0 +1,197 @@
+{
+  "ui": {
+    "meta-title": "Diego Trigo Iglesias - Full-Stack Developer",
+    "meta-description": "Full-Stack Developer in Moaña, Galicia (Spain). Vue.js, React, TypeScript, Java Spring Boot and Node.js. Experience at Inditex, healthcare, banking and industry.",
+    "about": "About me",
+    "about-tagline": "I build modern, scalable web applications: interfaces with Vue.js and React, and robust backends with Java Spring Boot and Node.js.",
+    "back-to-home": "Back to home",
+    "back-to-top": "Back to top",
+    "contact": "Contact",
+    "contact-intro": "Do you have a project or an open position? Drop me a line.",
+    "get-in-touch": "Let's talk",
+    "job-title": "Full-Stack Developer",
+    "lets-work-together": "Let's work together",
+    "location": "Moaña, Spain",
+    "main-navigation": "Sections",
+    "next-project": "Next project",
+    "projects": "Projects",
+    "more-projects": "More projects",
+    "project-not-found": "This project does not exist",
+    "scene-description": "3D illustration of Diego sitting at his desk in front of two screens",
+    "selected": "Featured",
+    "services": "Skills",
+    "source-code": "View code",
+    "live-view": "Live demo",
+    "experience": "Experience",
+    "education": "Education",
+    "certifications": "Certifications",
+    "privacy": "Privacy",
+    "legal": "Legal notice",
+    "credits": "Original concept and 3D scene by",
+    "language": "Language",
+    "go-to": "Go to"
+  },
+  "skills": ["React & Next.js", "Vue 3 & Angular", "Java Spring Boot", "Node.js & REST APIs", "Docker & Kubernetes"],
+  "experience": [
+    {
+      "company": "FishFarmFeeder",
+      "role": "Full-Stack Developer + IoT",
+      "period": "Jul 2025 — Present",
+      "description": [
+        "Full-stack web app with Vue.js, React, TypeScript and Node.js for smart aquaculture feeding management.",
+        "Real-time data visualization dashboard with productive performance metrics.",
+        "IoT sensor integration and automated feeding systems via REST API."
+      ],
+      "technologies": ["Vue.js", "React", "TypeScript", "Node.js", "MongoDB", "Docker", "IoT"]
+    },
+    {
+      "company": "Bahía Software",
+      "role": "Full-Stack Developer",
+      "period": "Nov 2024 — Jun 2025",
+      "description": [
+        "Web applications with Vue.js, TypeScript and Spring Boot for the healthcare sector.",
+        "RESTful APIs and microservices with Node.js and Spring Boot.",
+        "SQL and NoSQL databases, cloud deployments."
+      ],
+      "technologies": ["Vue.js", "TypeScript", "Node.js", "Spring Boot", "PostgreSQL"]
+    },
+    {
+      "company": "Corunet / Inditex",
+      "role": "Full-Stack Developer",
+      "period": "Oct 2021 — Oct 2024",
+      "description": [
+        "Critical full-stack applications for Inditex with Vue.js, TypeScript and Java Spring Boot.",
+        "Microservices architecture and REST APIs in high-availability cloud environments.",
+        "Performance optimization, automated testing, CI/CD and continuous deployment."
+      ],
+      "technologies": ["Vue.js", "TypeScript", "Java", "Spring Boot", "Oracle", "Cloud"]
+    },
+    {
+      "company": "Viewnext",
+      "role": "Full-Stack Developer",
+      "period": "Sep 2020 — Sep 2021",
+      "description": [
+        "Web applications for the banking sector with Java Spring Boot on the backend.",
+        "Automated testing, CI/CD pipelines and continuous deployment.",
+        "Technology migrations and legacy system refactoring."
+      ],
+      "technologies": ["Java", "Spring Boot", "PostgreSQL", "Jenkins", "Git"]
+    },
+    {
+      "company": "Coremain",
+      "role": "Intern Developer",
+      "period": "Apr 2020 — Aug 2020",
+      "description": [
+        "Full-stack web development training with JavaScript, HTML/CSS and Java.",
+        "Collaboration on real projects using agile methodologies."
+      ],
+      "technologies": ["JavaScript", "Java", "HTML/CSS", "Git"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Aula Estudio",
+      "degree": "Higher Degree in Multiplatform Application Development (DAM)",
+      "period": "2018 — 2020"
+    },
+    {
+      "institution": "Aula Estudio",
+      "degree": "Degree in Microcomputer Systems and Networks (SMR)",
+      "period": "2016 — 2018"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Vercel AI SDK Certification",
+      "issuer": "Vercel",
+      "date": "2025"
+    },
+    {
+      "title": "Anthropic Claude Prompt Engineering",
+      "issuer": "Anthropic",
+      "date": "2025"
+    },
+    {
+      "title": "IBM SkillsBuild — Python for Data Science",
+      "issuer": "IBM",
+      "date": "2024"
+    },
+    {
+      "title": "Método Formación — Advanced Web Development",
+      "issuer": "Método Formación",
+      "date": "2023"
+    }
+  ],
+  "projects": {
+    "casa-3d": {
+      "summary": "A realistic living room to explore in the browser, with PBR materials and day or night lighting.",
+      "description": [
+        "Interactive real-time living room built with Three.js and TypeScript. Every object can be selected for a close-up, and the lighting switches between day and night.",
+        "The models, from Poly Haven under a CC0 licence, are compressed with meshopt and WebP. Quality adapts to the device so that it also runs on phones."
+      ]
+    },
+    "motor-rpg": {
+      "summary": "Turn-based role-playing game in .NET with pixel art sprites. Playable in the browser with WebAssembly.",
+      "description": [
+        "Turn-based role-playing game written in C#. The combat core is separate from the interface, so the same engine drives the desktop version, with Raylib, and the web version, with Blazor WebAssembly.",
+        "It has six locations, character classes, a potion inventory, saved games and xUnit tests."
+      ]
+    },
+    "cr-chapela-web": {
+      "summary": "Website for a rowing club: history, team, calendar, results and shop.",
+      "description": [
+        "Website for Club de Remo Chapela, built with React and React Router. It brings together the club's history, team, regatta calendar, results and shop.",
+        "The gallery connects to Firebase Storage and the site is published on Netlify."
+      ]
+    },
+    "coin-finder": {
+      "summary": "Upload photos of coins, analyse them and keep your collection.",
+      "description": [
+        "App for coin collectors: upload a photo of a coin, compare it with the ones you already own and save it to your collection.",
+        "Built with Astro and React, with Clerk sign-in, a libSQL database and Sharp for image processing. It is deployed on Vercel and requires an account."
+      ]
+    },
+    "mi-chatbot": {
+      "summary": "Chat with a Spring Boot backend and a Vue frontend, connected to the OpenAI API.",
+      "description": [
+        "Full-stack app: a Spring Boot API receives the messages, queries the OpenAI API and returns the answer to a chat interface built with Vue and TypeScript."
+      ]
+    },
+    "iot-sensor-simulator": {
+      "summary": "Node-RED flow that simulates aquaculture sensors and publishes them through an API.",
+      "description": [
+        "Generates simulated readings of oxygen, temperature, pH, conductivity, turbidity and salinity, groups them by pool and exposes them through a small HTTP API on the local network."
+      ]
+    },
+    "task-manager": {
+      "summary": "To-do list with date and time, built with Vue 3 and Pinia.",
+      "description": [
+        "To-do list in Vue 3 and TypeScript with its state in Pinia. Add tasks with a date and time, mark them as done and delete them."
+      ]
+    },
+    "star-wars-app": {
+      "summary": "Star Wars characters with pagination and a detail page, from the SWAPI API.",
+      "description": [
+        "React app that queries the SWAPI API and shows the characters as cards, with pagination, loading and error states, and a detail page for each character."
+      ]
+    },
+    "react-k8s-demo": {
+      "summary": "Deployment exercise: a React app on Kubernetes with Docker and Minikube.",
+      "description": [
+        "Container exercise: a minimal React page packaged with Docker and deployed to a local Minikube cluster with its Deployment and Service manifests."
+      ]
+    },
+    "vue-slot-machine": {
+      "summary": "Slot machine with a budget and prizes, built with Vue.",
+      "description": [
+        "Slot machine in Vue and CSS: every spin is taken from the budget and matching symbols win a prize."
+      ]
+    },
+    "vue-drag-and-drop": {
+      "summary": "Lists with items that can be dragged from one to another, in Vue 3.",
+      "description": [
+        "Exercise with the native drag and drop API in Vue 3 and TypeScript: create items and move them between lists."
+      ]
+    }
+  }
+}

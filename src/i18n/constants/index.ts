@@ -1,18 +1,6 @@
 export const LOCALES = {
-  en: {
-    iso: "en-US",
-    name: "English",
-  },
-  es: {
-    iso: "es-ES",
-    name: "Español",
-  },
-} as const satisfies Record<
-  string,
-  {
-    name: string;
-    iso: string;
-  }
->;
+  es: { name: "Español" },
+  en: { name: "English" },
+} as const satisfies Record<string, { name: string }>;
 
 export const LOCALE_DEFAULT: keyof typeof LOCALES = "es";
