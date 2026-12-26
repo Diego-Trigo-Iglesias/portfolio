@@ -20,6 +20,8 @@ const classes = computed(() => ["tag", `tag-variant-${props.variant}`]);
   border-radius: var(--radius-md);
   padding: calc(var(--space-xxs) - var(--stroke-md)) calc(var(--space-sm) - var(--stroke-md));
   border: var(--stroke-md) solid transparent;
+  background-color: #e4e2da;
+  color: var(--color-darkest);
 
   &-copy {
     font-size: var(--font-size-xs);
@@ -27,6 +29,26 @@ const classes = computed(() => ["tag", `tag-variant-${props.variant}`]);
   }
 
   &-variant {
+    &-typescript {
+      background-color: #2f6fb5;
+      color: white;
+    }
+
+    &-vue {
+      background-color: #42b883;
+      color: #0c2b1e;
+    }
+
+    &-dotnet {
+      background-color: #512bd4;
+      color: white;
+    }
+
+    &-csharp {
+      background-color: #68217a;
+      color: white;
+    }
+
     &-three {
       background-color: #ed9c55;
       color: #492708;
@@ -45,16 +67,6 @@ const classes = computed(() => ["tag", `tag-variant-${props.variant}`]);
     &-redis {
       background-color: #ce4036;
       color: white;
-    }
-
-    &-html {
-      color: var(--color-text-400);
-      border-color: var(--color-grayscale-400);
-    }
-
-    &-css {
-      color: var(--color-text-400);
-      border-color: var(--color-grayscale-400);
     }
 
     &-javascript {

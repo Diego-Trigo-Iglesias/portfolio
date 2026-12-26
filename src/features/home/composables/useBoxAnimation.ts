@@ -1,6 +1,7 @@
-import { ref, watchEffect, onBeforeUnmount } from "vue";
+import { ref, shallowRef, watchEffect, onBeforeUnmount } from "vue";
 import gsap from "gsap";
 import { getMatchMediaConditions } from "../../../utils/breakpoints";
+import { prefersReducedMotion } from "../../../utils/motion";
 
 interface TimelineItem {
   timeline: gsap.core.Timeline;
@@ -36,7 +37,7 @@ export function useBoxAnimation(
   } = options;
 
   const wrapperRef = ref<HTMLDivElement | null>(null);
-  const timelines = ref<TimelineItem[]>([]);
+  const timelines = shallowRef<TimelineItem[]>([]);
   let matchMedia: gsap.MatchMedia | null = null;
 
   watchEffect((onInvalidate) => {
@@ -56,7 +57,7 @@ export function useBoxAnimation(
 
       const tl = gsap.timeline({ paused: true });
 
-      const shouldAnimateClip = animateOn === "desktop" ? !isMobile : isLandscape;
+      const shouldAnimateClip = !prefersReducedMotion() && (animateOn === "desktop" ? !isMobile : isLandscape);
 
       if (clipDirection && shouldAnimateClip) {
         const fromClip = clipDirection === "left" ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)";

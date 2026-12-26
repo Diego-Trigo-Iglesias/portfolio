@@ -1,6 +1,6 @@
 import { computed, ref } from "vue";
 import { useHeaderTheme } from "../../composables/useHeaderTheme";
-import { lenis } from "../../composables/useScroll";
+import { scrollTo } from "../../composables/useScroll";
 import { projectId } from "../../composables/useRouteObserver";
 import { useRouter } from "../../composables/useRouter";
 import { useFirstRoute } from "../../composables/useFirstRoute";
@@ -28,14 +28,10 @@ export const useHeaderNav = () => {
     }
   };
 
-  const handleBackToTop = () => {
-    if (!lenis.value) return;
-    lenis.value.scrollTo(0);
-  };
+  const handleBackToTop = () => scrollTo(0);
 
   const classNames = computed(() => ({
     header: true,
-    "header-dark": isDarkTheme.value,
     "header-scrolled": scrolledPastHeroVisible.value,
     [`project-${projectId.value}`]: projectId.value !== null,
   }));
@@ -45,13 +41,10 @@ export const useHeaderNav = () => {
     "header-get-in-touch-isProjectPage": projectId.value !== null,
   }));
 
-  const showHeader = computed(() => true);
-
   return {
     isDarkTheme,
     scrolledPastHeroVisible,
     handleBackToTop,
-    showHeader,
     handleBackClick,
     classNames,
     getInTouchClassNames,

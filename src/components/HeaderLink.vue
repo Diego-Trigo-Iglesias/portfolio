@@ -7,6 +7,7 @@ const props = defineProps<{
 
 <template>
   <button
+    type="button"
     class="header-link"
     data-cursor="circle-white"
     :class="{ 'header-link-active': props.isActive, 'header-link-dark': props.isDarkTheme }"
@@ -22,8 +23,20 @@ const props = defineProps<{
   border: none;
   background: none;
   transition: color 0.1s ease-in-out;
-  font-size: var(--font-size-md);
-  width: 128px;
+  font-size: var(--font-size-xs);
+  width: 100px;
+  @media (max-width: 539px) {
+    /* Viewport minus margins, gap, bar padding and language switch (78px). */
+    width: min(100px, calc((100vw - var(--space-outer) * 2 - 92px) / 3));
+  }
+  @media (max-width: 359px) {
+    font-size: 10px;
+  }
+  min-height: 44px;
+  @include mixins.mq("md") {
+    font-size: var(--font-size-md);
+    width: 132px;
+  }
   white-space: nowrap;
   text-transform: uppercase;
   z-index: 2;
@@ -48,7 +61,7 @@ const props = defineProps<{
 
   &-dark {
     &::after {
-      background-color: var(--color-dark-blue-600);
+      background-color: var(--color-darkest);
     }
   }
 

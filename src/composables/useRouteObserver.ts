@@ -1,11 +1,13 @@
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { isTransitioning } from "./routeState";
+import { toRoute } from "../utils/paths";
 
 // -----------------------------------------------------------------------------
 // GLOBAL REACTIVE PATH
 // -----------------------------------------------------------------------------
 
-export const path = ref(typeof window !== "undefined" ? window.location.pathname : "/");
+/** Current app route, without the deployment base. */
+export const path = ref(toRoute(window.location.pathname));
 
 // -----------------------------------------------------------------------------
 // COMPUTED HELPERS
@@ -65,7 +67,7 @@ function patchHistory() {
 
 export function useRouteObserver() {
   const update = () => {
-    const newPath = window.location.pathname;
+    const newPath = toRoute(window.location.pathname);
     if (newPath !== path.value) {
       path.value = newPath;
     }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watchEffect } from "vue";
+import { ref, shallowRef, watchEffect } from "vue";
 import { transitions } from "../../../animations";
 import BoxDescription from "./BoxDescription.vue";
 import BoxServices from "./BoxServices.vue";
@@ -10,9 +10,9 @@ const contentDescriptionRef = ref<HTMLDivElement | null>(null);
 const contentServicesRef = ref<HTMLDivElement | null>(null);
 const contentDetailsRef = ref<HTMLDivElement | null>(null);
 const contentProgressCountRef = ref<HTMLDivElement | null>(null);
-const tlDescriptionRef = ref<gsap.core.Timeline | null>(null);
-const tlServicesRef = ref<gsap.core.Timeline | null>(null);
-const tlDetailsRef = ref<gsap.core.Timeline | null>(null);
+const tlDescriptionRef = shallowRef<gsap.core.Timeline | null>(null);
+const tlServicesRef = shallowRef<gsap.core.Timeline | null>(null);
+const tlDetailsRef = shallowRef<gsap.core.Timeline | null>(null);
 
 const props = defineProps<{
   spacerRef: HTMLElement | null;
@@ -69,7 +69,6 @@ watchEffect((onInvalidate) => {
   &-content {
     position: absolute;
     color: var(--color-text-cyan-400);
-    font-family: "Inter", monospace;
     top: 0;
     width: 100%;
     padding: var(--space-outer);

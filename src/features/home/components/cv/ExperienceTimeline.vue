@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Experience } from "../../../../content/cv/experience";
+import type { Messages } from "../../../../i18n/types";
 
 defineProps<{
-  experiences: Experience[];
+  experiences: Messages["experience"];
 }>();
 </script>
 
@@ -14,7 +14,7 @@ defineProps<{
       </div>
       <div class="timeline-content">
         <h3 class="timeline-role">{{ exp.role }}</h3>
-        <h4 class="timeline-company">{{ exp.company }}</h4>
+        <p class="timeline-company">{{ exp.company }}</p>
         <span class="timeline-period">{{ exp.period }}</span>
         <ul class="timeline-description">
           <li v-for="(desc, dIdx) in exp.description" :key="dIdx">{{ desc }}</li>
@@ -80,7 +80,7 @@ defineProps<{
 .timeline-company {
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
   margin: 0.25rem 0;
 }
 
@@ -111,7 +111,7 @@ defineProps<{
   font-weight: 500;
   border-radius: 6px;
   background: var(--color-background-300);
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
   border: 1px solid var(--color-grayscale-400);
 }
 </style>

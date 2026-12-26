@@ -1,4 +1,6 @@
 export type TagVariant =
+  | "three"
+  | "astro"
   | "react"
   | "next"
   | "vue"
@@ -21,6 +23,8 @@ export type TagVariant =
   | "testing";
 
 export const tagLabels = {
+  three: "Three.js",
+  astro: "Astro",
   react: "React",
   next: "Next.js",
   vue: "Vue.js",

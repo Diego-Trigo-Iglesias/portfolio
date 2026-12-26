@@ -99,8 +99,8 @@ const setupSectionsAnimation = ({
       },
     });
 
-    const completed = { value: false };
-    tl.to(completed, { value: true, duration: 0 }, 1);
+    // Drives the progress bar and keeps the timeline one unit long.
+    tl.fromTo(aboutProgress, { value: 0 }, { value: 1, duration: 1, ease: "none" }, 0);
 
     if (isLandscape) {
       const DETAILS_DELAY = 0;

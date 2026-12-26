@@ -1,80 +1,57 @@
-# Portfolio — Diego Trigo Iglesias
+# Portfolio de Diego Trigo Iglesias
 
 [![Deploy](https://github.com/Diego-Trigo-Iglesias/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/Diego-Trigo-Iglesias/portfolio/actions/workflows/deploy.yml)
 
-Personal portfolio of **Diego Trigo Iglesias**, Full-Stack Developer from Moaña, Galicia.  
-Available in Spanish and English.
+Portfolio personal, en español e inglés, con una escena 3D que acompaña el recorrido.
 
-**Web**: https://diego-trigo-iglesias.github.io/portfolio/
+**[Ver la web](https://diego-trigo-iglesias.github.io/portfolio/)**
 
----
+![Portada del portfolio](public/meta/og.jpg)
 
-## Stack
+## Tecnologías
 
-| Category       | Technology                                        |
-| -------------- | ------------------------------------------------- |
-| **Framework**  | Vue 3 (Composition API + `<script setup>`)        |
-| **Language**   | TypeScript (strict mode, `noUnusedLocals`)        |
-| **Build**      | Vite 7                                            |
-| **3D**         | Three.js (WebGL, GLTF, matcaps, render targets)   |
-| **Animation**  | GSAP (ScrollTrigger, ticker-driven parallax)      |
-| **Scroll**     | Lenis (smooth scrolling)                          |
-| **Styles**     | SCSS (mixins, variables, responsive grid)         |
-| **Routing**    | Custom pushState router (no vue-router)           |
-| **i18n**       | Lazy-loaded JSON namespaces (ES/EN)               |
-| **CI/CD**      | GitHub Actions → GitHub Pages                     |
-| **Formatting** | Prettier                                          |
-| **Type Check** | vue-tsc                                            |
+Vue 3, TypeScript, Vite, Three.js, GSAP, Lenis y SCSS. Se publica en GitHub Pages con GitHub Actions.
 
-## Scripts
+## Desarrollo
 
-| Command             | Description                   |
-| ------------------- | ----------------------------- |
-| `npm run dev`       | Dev server on port 3000       |
-| `npm run build`     | Type check + build to `dist/` |
-| `npm run preview`   | Preview production build      |
-| `npm run typecheck` | Type check only               |
+Requiere Node.js 22.12 o superior.
 
-## Project Structure
+```bash
+npm install
+npm run dev
+```
+
+| Comando           | Qué hace                                 |
+| ----------------- | ---------------------------------------- |
+| `npm run build`   | Comprueba los tipos y compila en `dist/` |
+| `npm run preview` | Sirve la versión compilada               |
+| `npm test`        | Ejecuta los tests                        |
+| `npm run format`  | Da formato al código                     |
+
+Cada envío a `main` pasa los tests y se publica.
+
+## Estructura
 
 ```
 src/
-├── components/       # Reusable UI components
-├── features/         # Feature modules (home, projects)
-│   ├── home/         # Homepage sections
-│   └── projects/     # Individual project view
-├── animations/       # Animation and transition system
-├── three/            # 3D scene (core, objects, utils)
-├── i18n/             # Internationalization (ES/EN)
-├── content/          # Project data and CV content
-├── composables/      # Shared composable logic
-└── assets/           # Global styles and images
+├── content/      Proyectos y datos de contacto
+├── features/     Portada y ficha de proyecto
+├── components/   Componentes compartidos
+├── three/        Escena 3D
+├── animations/   Cámara y animaciones de scroll
+├── i18n/         Textos de la web y del CV, un fichero por idioma
+└── utils/        Rutas, recursos y preferencias
 ```
 
-## Projects
+Todos los textos están en [`es.json`](src/i18n/messages/es.json) y [`en.json`](src/i18n/messages/en.json): si falta uno en algún idioma, fallan la comprobación de tipos y los tests.
 
-10 showcase projects across diverse tech stacks:
+Para añadir un proyecto, edita [`src/content/projects.ts`](src/content/projects.ts) y escribe sus textos en los dos idiomas. Los destacados necesitan una captura 16:9 en `public/projects`.
 
-- **Motor-RPG.net** — Text-based RPG engine (Java, Spring Boot, .NET)
-- **Coin Finder** — Cryptocurrency tracker (React, Firebase, TypeScript)
-- **Task Manager** — Task management app (Vue 3, Pinia, IndexedDB)
-- **IoT Sensor Simulator** — Industrial IoT simulation (Node-RED, MQTT)
-- **React + K8s Demo** — Kubernetes-deployed React app (Docker, Minikube)
-- **Mi Chatbot** — AI-powered chatbot (Java Spring Boot, Vue, OpenAI)
-- **Star Wars App** — SWAPI consumer (React, REST API)
-- **Fake Netflix** — Netflix UI clone (Angular 19, Signals)
-- **CR Chapela Web** — Rowing club website (React, Firebase)
-- **Vue Slot Machine** — Slot machine game (Vue 3, CSS animations)
+## Comportamiento
 
-## Key Features
-
-- Internationalization (ES/EN) with lazy-loaded namespaces
-- 3D interactive scene with Three.js (DT monogram logo)
-- Route-based code splitting (three.js, gsap, vue split into separate chunks)
-- Full TypeScript strict mode with zero errors
-- Accessibility: skip-to-content link, focus-visible styles, WCAG-compliant contrast
-- Smooth page transitions with GSAP and Lenis
-- CV sections with experience timeline, education, and certifications
+- La página se muestra en cuanto tiene los textos. La escena 3D carga aparte y, si el navegador no tiene WebGL, el resto funciona igual.
+- Con la preferencia de movimiento reducido no hay desplazamiento suave ni recorridos de cámara.
+- `404.html` permite abrir directamente enlaces como `/project/casa-3d`.
 
 ## Attribution
 

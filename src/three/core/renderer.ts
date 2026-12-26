@@ -16,18 +16,21 @@ let isActive = false;
 
 const emptyVector = new Vector3();
 
-const init = (_canvas: HTMLCanvasElement | null) => {
-  if (instance) return;
+/** Returns false when the browser cannot create a WebGL context. */
+const init = (_canvas: HTMLCanvasElement): boolean => {
+  if (instance) return true;
   canvas = _canvas;
-  instance = new WebGLRenderer({
-    canvas: canvas!,
-    antialias: true,
-    alpha: false,
-  });
+  try {
+    instance = new WebGLRenderer({ canvas, antialias: true, alpha: false });
+  } catch (error) {
+    console.warn("[three] WebGL is not available, showing the page without the 3D scene.", error);
+    return false;
+  }
 
   gsap.ticker.add(tick);
   threeSizes.on("resize", resize);
   resize();
+  return true;
 };
 
 const getInstance = () => {
@@ -45,7 +48,7 @@ const tick = () => {
   const shouldBeVisible = !camera.instance.position.equals(emptyVector) && isActive;
 
   if (canvas && shouldBeVisible !== visible) {
-    canvas.style.visibility = shouldBeVisible ? "visible" : "hidden";
+    canvas.style.visibility = shouldBeVisible ? "" : "hidden";
     visible = shouldBeVisible;
   }
 
@@ -55,8 +58,7 @@ const tick = () => {
     renderTarget.render();
   }
 
-  const color = sceneWeights.contact > 0.001 ? colors.light : colors.dark;
-  instance.setClearColor(color);
+  instance.setClearColor(colors.dark);
   instance.render(scene.instance, camera.instance);
 };
 

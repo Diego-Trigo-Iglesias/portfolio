@@ -1,20 +1,15 @@
 <script setup lang="ts">
 import Social from "./Social.vue";
-import LangSwitch from "./LangSwitch.vue";
 import NotchSection from "./NotchSection.vue";
 import ButtonRound from "./ButtonRound.vue";
 import ArrowRightLong from "./icons/ArrowRightLong.vue";
 import { FooterCredits, FooterLegal } from "./footer";
-import { lenis } from "../composables/useScroll";
+import { scrollTo } from "../composables/useScroll";
+import { t } from "../i18n/utils/translate";
 
 interface Props {
   withSocial?: boolean;
 }
-
-const handleBackToTop = () => {
-  if (!lenis.value) return;
-  lenis.value.scrollTo(0);
-};
 
 const { withSocial = true } = defineProps<Props>();
 </script>
@@ -23,22 +18,21 @@ const { withSocial = true } = defineProps<Props>();
   <footer class="footer">
     <NotchSection class="footer-notch" />
     <div class="footer-content">
-      <div
+      <button
+        type="button"
         class="footer-back-to-top"
-        tabindex="0"
-        @click="handleBackToTop"
-        @keydown.enter="handleBackToTop"
+        :aria-label="t('back-to-top')"
+        @click="scrollTo(0)"
         data-cursor="circle-white"
       >
         <ButtonRound renderAs="div" variant="border" class="children-unclickable">
           <ArrowRightLong class="footer-back-to-top-icon" />
         </ButtonRound>
-      </div>
+      </button>
       <div class="footer-top">
         <Social v-if="withSocial" />
         <div class="footer-top-links">
           <FooterLegal />
-          <LangSwitch />
         </div>
       </div>
       <FooterCredits />
@@ -66,7 +60,8 @@ const { withSocial = true } = defineProps<Props>();
   }
 
   &-back-to-top {
-    cursor: pointer;
+    border: none;
+    background: none;
 
     @include mixins.mq("md") {
       position: absolute;

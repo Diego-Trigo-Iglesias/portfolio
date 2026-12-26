@@ -80,8 +80,6 @@ a {
 
 :where(p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption) {
   overflow-wrap: break-word;
-  word-break: break-word;
-  hyphens: auto;
 }
 
 :where(h1, h2, h3) {
