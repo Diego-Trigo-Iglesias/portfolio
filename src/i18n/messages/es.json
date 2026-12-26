@@ -1,15 +1,15 @@
 {
   "ui": {
-    "meta-title": "Diego Trigo Iglesias - Desarrollador Full-Stack",
-    "meta-description": "Desarrollador Full-Stack en Moaña, Galicia. Vue.js, React, TypeScript, Java Spring Boot y Node.js. Experiencia en Inditex, sanidad, banca e industria.",
+    "meta-title": "Diego Trigo Iglesias - Desarrollador Full-Stack e I+D",
+    "meta-description": "Desarrollador Full-Stack e I+D en Moaña, Galicia. TypeScript, React, Next.js, Vue.js, Java Spring, PostgreSQL e IoT. Experiencia en industria, administración pública, Inditex y banca.",
     "about": "Sobre mí",
-    "about-tagline": "Creo aplicaciones web modernas y escalables: interfaces con Vue.js y React, y backend robusto con Java Spring Boot y Node.js.",
+    "about-tagline": "Conecto el mundo industrial con el digital: plataformas que llevan el dato desde sensores y maquinaria hasta aplicaciones web modernas.",
     "back-to-home": "Volver al inicio",
     "back-to-top": "Volver arriba",
     "contact": "Contacto",
     "contact-intro": "¿Tienes un proyecto o una vacante? Escríbeme y hablamos.",
     "get-in-touch": "Hablemos",
-    "job-title": "Desarrollador Full-Stack",
+    "job-title": "Desarrollador Full-Stack e I+D",
     "lets-work-together": "Trabajemos juntos",
     "location": "Moaña, Pontevedra",
     "main-navigation": "Secciones",
@@ -31,61 +31,86 @@
     "language": "Idioma",
     "go-to": "Ir a"
   },
-  "skills": ["React & Next.js", "Vue 3 & Angular", "Java Spring Boot", "Node.js y APIs REST", "Docker y Kubernetes"],
+  "skills": [
+    "React y Next.js",
+    "Vue.js y TypeScript",
+    "Java Spring y Node.js",
+    "PostgreSQL y Docker",
+    "IoT: Node-RED y MQTT"
+  ],
   "experience": [
     {
       "company": "FishFarmFeeder",
-      "role": "Full-Stack Developer + IoT",
-      "period": "Jul 2025 — Presente",
+      "role": "Analista programador e I+D",
+      "period": "Ago 2026 — Presente",
       "description": [
-        "App web full-stack con Vue.js, React, TypeScript y Node.js para gestión inteligente de alimentación en piscifactorías.",
-        "Dashboard con visualización de datos en tiempo real y métricas de rendimiento productivo.",
-        "Integración de sensores IoT y sistemas de alimentación automatizada via API REST."
+        "Plataforma de monitorización y control para instalaciones de acuicultura de precisión: aplicación full-stack en Next.js y TypeScript sobre PostgreSQL, con arquitectura por capas.",
+        "Ingesta de telemetría industrial en tiempo real por MQTT desde gateways instalados en producción.",
+        "Motor de reglas y alertas con evaluación continua y aviso a los operarios.",
+        "Despliegue con Docker e integración continua con tests, cobertura y análisis estático."
       ],
-      "technologies": ["Vue.js", "React", "TypeScript", "Node.js", "MongoDB", "Docker", "IoT"]
+      "technologies": ["Next.js", "TypeScript", "PostgreSQL", "MQTT", "Docker"]
+    },
+    {
+      "company": "FishFarmFeeder",
+      "role": "Desarrollador de software e I+D",
+      "period": "Jul 2025 — Ago 2026",
+      "description": [
+        "Construcción desde cero de la plataforma: modelo de datos y capa de acceso sobre PostgreSQL.",
+        "Integración de sensores y dispositivos de campo con Node-RED y mensajería industrial.",
+        "Interfaz de operación en React y Next.js: series temporales, gestión de instalaciones y configuración de alertas.",
+        "Trabajo en equipo con I+D, producción y cliente final."
+      ],
+      "technologies": ["React", "Next.js", "TypeScript", "PostgreSQL", "Node-RED", "Raspberry Pi", "Docker"]
     },
     {
       "company": "Bahía Software",
-      "role": "Full-Stack Developer",
+      "role": "Desarrollador Full-Stack",
       "period": "Nov 2024 — Jun 2025",
       "description": [
-        "Desarrollo de aplicaciones web con Vue.js, TypeScript y Spring Boot para el sector sanitario.",
-        "APIs RESTful y microservicios con Node.js y Spring Boot.",
-        "Bases de datos SQL y NoSQL, despliegue en entornos cloud."
+        "Aplicaciones web con Vue.js y Java para la administración pública gallega: Xunta de Galicia, Xustiza y Educación.",
+        "Foco en accesibilidad, rendimiento y cumplimiento normativo."
       ],
-      "technologies": ["Vue.js", "TypeScript", "Node.js", "Spring Boot", "PostgreSQL"]
+      "technologies": ["Vue.js", "Java"]
     },
     {
-      "company": "Corunet / Inditex",
-      "role": "Full-Stack Developer",
-      "period": "Oct 2021 — Oct 2024",
+      "company": "Corunet",
+      "role": "Desarrollador de software",
+      "period": "Oct 2021 — Sep 2024",
       "description": [
-        "Desarrollo full-stack de aplicaciones críticas para Inditex con Vue.js, TypeScript y Java Spring Boot.",
-        "Arquitectura de microservicios, APIs REST en entornos cloud de alta disponibilidad.",
-        "Optimización de rendimiento, testing automatizado, CI/CD y despliegue continuo."
+        "Desarrollo full-stack en proyectos del ámbito de Inditex, desde backend en Java hasta interfaces dinámicas en Vue.js.",
+        "Aplicaciones de gestión de eventos internos y webs para cliente final.",
+        "Colaboración en la fase inicial de un proyecto de moda predictiva con Python e inteligencia artificial."
       ],
-      "technologies": ["Vue.js", "TypeScript", "Java", "Spring Boot", "Oracle", "Cloud"]
+      "technologies": ["Java", "Vue.js", "Python"]
     },
     {
       "company": "Viewnext",
-      "role": "Full-Stack Developer",
-      "period": "Sep 2020 — Sep 2021",
+      "role": "Desarrollador de software",
+      "period": "Oct 2020 — Sep 2021",
       "description": [
-        "Aplicaciones web para el sector bancario con Java Spring Boot en el backend.",
-        "Implementación de pruebas automatizadas, pipelines CI/CD y despliegue continuo.",
-        "Migraciones tecnológicas y refactorización de sistemas legacy."
+        "Procesos batch críticos para la migración masiva de datos en la fusión CaixaBank-Bankia.",
+        "Requisitos estrictos de integridad de datos y rendimiento."
       ],
-      "technologies": ["Java", "Spring Boot", "PostgreSQL", "Jenkins", "Git"]
+      "technologies": ["Java", "SQL"]
     },
     {
       "company": "Coremain",
-      "role": "Desarrollador en prácticas",
-      "period": "Abr 2020 — Ago 2020",
+      "role": "Prácticas en desarrollo de software",
+      "period": "Jul 2020 — Sep 2020",
       "description": [
-        "Formación en desarrollo web full-stack con JavaScript, HTML/CSS y Java.",
-        "Colaboración en proyectos reales con metodologías ágiles."
+        "Prácticas del ciclo superior de Desarrollo de Aplicaciones Multiplataforma en el departamento de software."
       ],
-      "technologies": ["JavaScript", "Java", "HTML/CSS", "Git"]
+      "technologies": ["Java", "SQL"]
+    },
+    {
+      "company": "Documentación e Imagen del Noroeste",
+      "role": "Prácticas en sistemas",
+      "period": "Jul 2018 — Sep 2018",
+      "description": [
+        "Prácticas del ciclo medio de Sistemas Microinformáticos y Redes en el departamento de mantenimiento de sistemas."
+      ],
+      "technologies": []
     }
   ],
   "education": [
@@ -102,24 +127,84 @@
   ],
   "certifications": [
     {
-      "title": "Vercel AI SDK Certification",
-      "issuer": "Vercel",
-      "date": "2025"
+      "title": "Aprende SQL — Curso completo",
+      "issuer": "midudev",
+      "date": "Ago 2026"
     },
     {
-      "title": "Anthropic Claude Prompt Engineering",
-      "issuer": "Anthropic",
-      "date": "2025"
+      "title": "Project Management: Certificaciones Internacionales",
+      "issuer": "Grupo Método",
+      "date": "Ago 2026"
     },
     {
-      "title": "IBM SkillsBuild — Python for Data Science",
+      "title": "Fundamentos del desarrollo web",
       "issuer": "IBM",
-      "date": "2024"
+      "date": "Abr 2026"
     },
     {
-      "title": "Método Formación — Desarrollo Web Avanzado",
-      "issuer": "Método Formación",
-      "date": "2023"
+      "title": "Next.js App Router Fundamentals",
+      "issuer": "Vercel",
+      "date": "Mar 2026"
+    },
+    {
+      "title": "Introduction to Model Context Protocol",
+      "issuer": "Anthropic",
+      "date": "Mar 2026"
+    },
+    {
+      "title": "AI Fluency: Framework & Foundations",
+      "issuer": "Anthropic",
+      "date": "Mar 2026"
+    },
+    {
+      "title": "Claude 101",
+      "issuer": "Anthropic",
+      "date": "Mar 2026"
+    },
+    {
+      "title": "Machine Learning & Python",
+      "issuer": "Cursa",
+      "date": "Mar 2026"
+    },
+    {
+      "title": "Certificado de ciberseguridad de IBM SkillsBuild",
+      "issuer": "IBM",
+      "date": "Mar 2026"
+    },
+    {
+      "title": "Getting started with cybersecurity",
+      "issuer": "IBM",
+      "date": "Mar 2026"
+    },
+    {
+      "title": "Databases: Relational Databases and SQL",
+      "issuer": "Stanford University",
+      "date": "Nov 2021"
+    },
+    {
+      "title": "Criptografía",
+      "issuer": "Stanford University",
+      "date": "Oct 2021"
+    },
+    {
+      "title": "Desarrollo de Apps Móviles",
+      "issuer": "Universidad Complutense de Madrid",
+      "date": "Ago 2021"
+    },
+    {
+      "title": "Introducción al desarrollo web: HTML y CSS",
+      "issuer": "Universidad de Alicante",
+      "date": "May 2021"
+    },
+    {
+      "title": "Cloud Computing",
+      "issuer": "Escuela de Organización Industrial",
+      "date": "Feb 2021"
+    },
+    {
+      "title": "Clean Code",
+      "issuer": "Cátedra Viewnext-USAL",
+      "date": "Sep 2020"
     }
   ],
   "projects": {
