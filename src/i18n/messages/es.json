@@ -1,7 +1,7 @@
 {
   "ui": {
     "meta-title": "Diego Trigo Iglesias - Desarrollador Full-Stack e I+D",
-    "meta-description": "Desarrollador Full-Stack e I+D en Moaña, Galicia. TypeScript, React, Next.js, Vue.js, Java Spring, PostgreSQL e IoT. Experiencia en industria, administración pública, Inditex y banca.",
+    "meta-description": "Desarrollador Full-Stack e I+D en Moaña, Galicia. TypeScript, React, Next.js, Vue.js, Node.js, PostgreSQL e IoT. Experiencia en industria, administración pública, Inditex y banca.",
     "about": "Sobre mí",
     "about-tagline": "Conecto el mundo industrial con el digital: plataformas que llevan el dato desde sensores y maquinaria hasta aplicaciones web modernas.",
     "back-to-home": "Volver al inicio",
@@ -34,7 +34,7 @@
   "skills": [
     "React y Next.js",
     "Vue.js y TypeScript",
-    "Java Spring y Node.js",
+    "Node.js",
     "PostgreSQL y Docker",
     "IoT: Node-RED y MQTT"
   ],

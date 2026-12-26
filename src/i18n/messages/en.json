@@ -1,7 +1,7 @@
 {
   "ui": {
     "meta-title": "Diego Trigo Iglesias - Full-Stack & R&D Developer",
-    "meta-description": "Full-Stack & R&D Developer in Moaña, Galicia (Spain). TypeScript, React, Next.js, Vue.js, Java Spring, PostgreSQL and IoT. Experience in industry, public administration, Inditex and banking.",
+    "meta-description": "Full-Stack & R&D Developer in Moaña, Galicia (Spain). TypeScript, React, Next.js, Vue.js, Node.js, PostgreSQL and IoT. Experience in industry, public administration, Inditex and banking.",
     "about": "About me",
     "about-tagline": "I connect the industrial and digital worlds: platforms that take data from sensors and machinery all the way to modern web applications.",
     "back-to-home": "Back to home",
@@ -34,7 +34,7 @@
   "skills": [
     "React & Next.js",
     "Vue.js & TypeScript",
-    "Java Spring & Node.js",
+    "Node.js",
     "PostgreSQL & Docker",
     "IoT: Node-RED & MQTT"
   ],
