@@ -87,6 +87,14 @@ onMounted(() => {
   &-isProjectPage {
     transform: translateX(-50%) translateY(-100%);
   }
+  /* On phones it shares the row with the language switch. */
+  @media (max-width: 539px) {
+    left: var(--space-outer);
+    transform: none;
+    &-isProjectPage {
+      transform: translateY(-100%);
+    }
+  }
   &-mounted {
     opacity: 1;
   }

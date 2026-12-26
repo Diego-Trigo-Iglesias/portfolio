@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Education } from "../../../../content/cv/education";
+import type { Messages } from "../../../../i18n/types";
 
 defineProps<{
-  items: Education[];
+  items: Messages["education"];
 }>();
 </script>
 

@@ -1,12 +1,17 @@
-import { watch } from "vue";
-import { loadTranslations } from "../utils/load";
-import { locale, translations, translationsReady } from "../store";
+import { nextTick, watch } from "vue";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { locale, messages, translationsReady } from "../store";
 import { readStoredLocale, storeLocale } from "../utils/storage";
 import { isLocale } from "../utils/locale";
 import { t } from "../utils/translate";
 import { LOCALE_DEFAULT } from "../constants";
 
-import type { Locale } from "../types";
+import type { Locale, Messages } from "../types";
+
+const loaders: Record<Locale, () => Promise<{ default: Messages }>> = {
+  es: () => import("../messages/es.json"),
+  en: () => import("../messages/en.json"),
+};
 
 const detectLocale = (): Locale => {
   const stored = readStoredLocale();
@@ -18,29 +23,30 @@ const detectLocale = (): Locale => {
 
 const updateDocument = (newLocale: Locale) => {
   document.documentElement.lang = newLocale;
-  if (t("meta-title")) document.title = t("meta-title");
-  if (t("meta-description")) {
-    document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta-description"));
-  }
+  document.title = t("meta-title");
+  document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta-description"));
 };
 
 export const useTranslations = () => {
-  watch(
-    locale,
-    async (newLocale) => {
-      if (!newLocale) return;
-      const messages = await loadTranslations("common", newLocale);
+  watch(locale, async (newLocale, oldLocale) => {
+    if (!newLocale) return;
 
+    try {
+      const loaded = (await loaders[newLocale]()).default;
       // The user may have switched again while this one was loading.
       if (newLocale !== locale.value) return;
 
-      if (messages) translations.value = messages;
-      translationsReady.value = true;
+      messages.value = loaded;
       updateDocument(newLocale);
       storeLocale(newLocale);
-    },
-    { immediate: true },
-  );
+      // The page height changes with the length of the texts.
+      if (oldLocale) nextTick(() => ScrollTrigger.refresh());
+    } catch (error) {
+      console.error(`Error loading the texts in "${newLocale}":`, error);
+      if (oldLocale && newLocale === locale.value) locale.value = oldLocale;
+    }
+    translationsReady.value = true;
+  });
 
   locale.value = detectLocale();
 };

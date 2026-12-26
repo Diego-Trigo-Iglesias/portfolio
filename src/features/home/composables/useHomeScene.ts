@@ -4,11 +4,12 @@ import { renderer } from "../../../three/core/renderer";
 import { raycast } from "../../../three/utils/raycast";
 import gsap from "gsap";
 import { useAgent } from "../../../composables/useAgent";
+import { resources } from "../../../utils/resources";
 
 export function useHomeScene() {
   const threeCanvasRef = ref<HTMLCanvasElement | null>(null);
   const threeInitialized = ref(false);
-  /** The canvas fades in when this turns true; it never does without WebGL. */
+  /** The canvas fades in when this turns true; it never does without WebGL or without the room. */
   const sceneReady = ref(false);
   const isHoveringObject3D = ref(false);
   const { isTouch } = useAgent();
@@ -26,7 +27,7 @@ export function useHomeScene() {
 
   const initScene = () => {
     if (threeCanvasRef.value && !threeInitialized.value) {
-      three.init(threeCanvasRef.value, () => (sceneReady.value = true));
+      three.init(threeCanvasRef.value, () => (sceneReady.value = !resources.failed.has("room")));
       threeInitialized.value = true;
     }
     gsap.ticker.add(updateCursor);

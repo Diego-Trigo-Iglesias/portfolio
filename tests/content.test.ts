@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { findProject, projects } from "../src/content/projects";
-import en from "../src/i18n/messages/namespaces/common/en.json";
-import es from "../src/i18n/messages/namespaces/common/es.json";
+import en from "../src/i18n/messages/en.json";
+import es from "../src/i18n/messages/es.json";
 import { isLocale } from "../src/i18n/utils/locale";
 import { asset, toBrowserPath, toRoute } from "../src/utils/paths";
 
@@ -15,11 +15,7 @@ describe("projects", () => {
     expect(new Set(projects.map(({ slug }) => slug)).size).toBe(projects.length);
   });
 
-  it.each(projects)("$slug has text in both languages and its image exists", (project) => {
-    for (const locale of ["es", "en"] as const) {
-      expect(project.summary[locale]).not.toBe("");
-      expect(project.description[locale].length).toBeGreaterThan(0);
-    }
+  it.each(projects)("$slug has its image", (project) => {
     if (project.featured) expect(project.image).toBeDefined();
     if (project.image) expect(existsSync(`public/${project.image.replace("/portfolio/", "")}`)).toBe(true);
   });
@@ -30,8 +26,19 @@ describe("projects", () => {
 });
 
 describe("translations", () => {
-  it("has the same keys in both languages", () => {
-    expect(Object.keys(en).sort()).toEqual(Object.keys(es).sort());
+  // "a.0.b" for every text, so that a missing or empty one shows up in the diff.
+  const paths = (value: unknown, path = ""): string[] =>
+    typeof value === "object" && value !== null
+      ? Object.entries(value).flatMap(([key, child]) => paths(child, `${path}.${key}`))
+      : [value === "" ? `${path} (empty)` : path];
+
+  it("has the same texts in both languages, none empty", () => {
+    expect(paths(en).sort()).toEqual(paths(es).sort());
+    expect(paths(es).filter((path) => path.endsWith("(empty)"))).toEqual([]);
+  });
+
+  it("has texts for exactly the projects shown", () => {
+    expect(Object.keys(es.projects).sort()).toEqual(projects.map(({ slug }) => slug).sort());
   });
 
   it("only accepts supported locales", () => {

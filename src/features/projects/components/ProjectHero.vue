@@ -2,13 +2,12 @@
 import { computed } from "vue";
 import Tag from "../../../components/Tag.vue";
 import ProjectLinks from "./ProjectLinks.vue";
-import { locale } from "../../../i18n/store";
-import { LOCALE_DEFAULT } from "../../../i18n/constants";
+import { messages } from "../../../i18n/store";
 
 import type { Project } from "../../../content/projects";
 
 const { project } = defineProps<{ project: Project }>();
-const description = computed(() => project.description[locale.value ?? LOCALE_DEFAULT]);
+const description = computed(() => messages.value?.projects[project.slug].description);
 </script>
 
 <template>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { Experience } from "../../../../content/cv/experience";
+import type { Messages } from "../../../../i18n/types";
 
 defineProps<{
-  experiences: Experience[];
+  experiences: Messages["experience"];
 }>();
 </script>
 

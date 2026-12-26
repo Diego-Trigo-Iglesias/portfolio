@@ -3,13 +3,12 @@ import { computed } from "vue";
 import Link from "../../../components/Link.vue";
 import ProjectLinks from "./ProjectLinks.vue";
 import { tagLabels } from "../../../types/tagVariants";
-import { locale } from "../../../i18n/store";
-import { LOCALE_DEFAULT } from "../../../i18n/constants";
+import { messages } from "../../../i18n/store";
 
 import type { Project } from "../../../content/projects";
 
 const { project } = defineProps<{ project: Project }>();
-const summary = computed(() => project.summary[locale.value ?? LOCALE_DEFAULT]);
+const summary = computed(() => messages.value?.projects[project.slug].summary);
 const stack = computed(() => project.tags.map((tag) => tagLabels[tag]).join(" · "));
 </script>
 

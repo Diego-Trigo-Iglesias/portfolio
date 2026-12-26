@@ -1,12 +1,5 @@
-import { compileTemplate } from "./template";
-import { translations } from "../store";
+import { messages } from "../store";
 
-type TranslateProps = Record<string, string | number | boolean | null>;
+import type { TextKey } from "../types";
 
-export const t = (key: string, props: TranslateProps = {}) => {
-  const translation = translations.value[key];
-  if (!translation) return "";
-
-  const render = compileTemplate(translation);
-  return render(props);
-};
+export const t = (key: TextKey) => messages.value?.ui[key] ?? "";
