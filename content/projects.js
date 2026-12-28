@@ -9,7 +9,7 @@ export const projects = [
   {
     slug: "casa-3d",
     title: "Casa 3D",
-    tags: ["Three.js", "TypeScript"],
+    tags: ["Three.js", "TypeScript", "Bun"],
     source: `${GITHUB}/casa-3d`,
     live: "https://diego-trigo-iglesias.github.io/casa-3d/",
     image: "casa-3d.webp",
