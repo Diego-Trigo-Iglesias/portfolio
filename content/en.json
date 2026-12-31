@@ -265,10 +265,11 @@
       ]
     },
     "motor-rpg": {
-      "summary": "Turn-based role-playing game in .NET with pixel art sprites. Playable in the browser with WebAssembly.",
+      "summary": "Turn-based role-playing game in .NET with pixel art sprites: class skills, a dungeon with rooms and a torch, quests and a daily challenge. Playable in the browser with WebAssembly.",
       "description": [
-        "A turn-based RPG written in C#: it shows what each enemy intends to do before you act, asks you to choose between attack, heavy attack, defend or flee, and takes you through six locations to the boss of a five-floor dungeon. The combat core is separate from the interface, so the same engine drives the desktop version, with Raylib, and the web version, with Blazor WebAssembly.",
-        "Each class plays differently: the mage crits more often, the rogue dodges more and the warrior endures. If you fall, you wake up in the village having lost part of your gold. It includes saved games, full keyboard navigation, reduced-motion support and 69 xUnit tests."
+        "A turn-based RPG written in C#: it shows what each enemy intends to do before you act and lets you choose between attacking, a heavy attack, defending, using your class skill, a potion, a bomb, an antidote or fleeing. It takes you through six locations to the boss of a five-floor dungeon where you pick between two rooms (standard, rest, treasure or elite) while managing the torch: if it goes out, your damage drops by 25%. The combat core is separate from the interface, so the same engine drives the desktop version, with Raylib, and the web version, with Blazor WebAssembly.",
+        "Each class plays differently: the warrior's Charge stuns the enemy, the mage fires an Arcane Missile that ignores shield and defence, and the rogue lands a Backstab with a guaranteed critical hit. There are three rewarded quests, loot after victories, an item shop with selling, and a daily challenge that uses the date as its seed and keeps local best scores. If you fall, you wake up in the village having lost part of your gold.",
+        "It includes a versioned save format with automatic migration, an exportable and importable backup in the web version, synthesized sound effects with WebAudio and Raylib, full keyboard navigation, reduced-motion support, 97 domain tests with xUnit and 6 component tests with bUnit in continuous integration."
       ]
     },
     "cr-chapela-web": {
