@@ -25,7 +25,7 @@ export const projects = [
   {
     slug: "motor-rpg",
     title: "Motor-RPG.net",
-    tags: ["C#", ".NET"],
+    tags: ["C#", ".NET", "Raylib", "Blazor"],
     source: `${GITHUB}/Motor-RPG.net`,
     live: "https://diego-trigo-iglesias.github.io/Motor-RPG.net/",
     image: "motor-rpg.webp",

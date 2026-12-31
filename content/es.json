@@ -267,8 +267,8 @@
     "motor-rpg": {
       "summary": "Juego de rol por turnos en .NET con sprites pixel art. Se juega en el navegador con WebAssembly.",
       "description": [
-        "Juego de rol por turnos escrito en C#. El núcleo del combate está separado de la interfaz, así que el mismo motor mueve la versión de escritorio, con Raylib, y la versión web, con Blazor WebAssembly.",
-        "Tiene seis localizaciones, clases de personaje, inventario de pociones, guardado de partida y tests con xUnit."
+        "Un RPG por turnos escrito en C#: muestra la intención de cada enemigo antes de actuar, propone elegir entre atacar, ataque fuerte, defender o huir, y recorre seis localizaciones hasta el jefe de una mazmorra de cinco pisos. El núcleo del combate está separado de la interfaz, así que el mismo motor mueve la versión de escritorio, con Raylib, y la web, con Blazor WebAssembly.",
+        "Cada clase juega distinto: el mago tiene más probabilidad de crítico, el pícaro esquiva más y el guerrero aguanta. Si caes, despiertas en la aldea perdiendo parte de tu oro. Incluye guardado de partida, navegación completa por teclado, respeto por el movimiento reducido y 69 tests con xUnit."
       ]
     },
     "cr-chapela-web": {

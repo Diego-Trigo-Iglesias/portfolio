@@ -267,8 +267,8 @@
     "motor-rpg": {
       "summary": "Turn-based role-playing game in .NET with pixel art sprites. Playable in the browser with WebAssembly.",
       "description": [
-        "Turn-based role-playing game written in C#. The combat core is separate from the interface, so the same engine drives the desktop version, with Raylib, and the web version, with Blazor WebAssembly.",
-        "It has six locations, character classes, a potion inventory, saved games and xUnit tests."
+        "A turn-based RPG written in C#: it shows what each enemy intends to do before you act, asks you to choose between attack, heavy attack, defend or flee, and takes you through six locations to the boss of a five-floor dungeon. The combat core is separate from the interface, so the same engine drives the desktop version, with Raylib, and the web version, with Blazor WebAssembly.",
+        "Each class plays differently: the mage crits more often, the rogue dodges more and the warrior endures. If you fall, you wake up in the village having lost part of your gold. It includes saved games, full keyboard navigation, reduced-motion support and 69 xUnit tests."
       ]
     },
     "cr-chapela-web": {
