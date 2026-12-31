@@ -7,12 +7,12 @@ const GITHUB = "https://github.com/Diego-Trigo-Iglesias";
  */
 export const projects = [
   {
-    slug: "digital-rose",
-    title: "Digital Rose",
+    slug: "digital-garden",
+    title: "Digital Garden",
     tags: ["WebGL2", "JavaScript", "GLSL"],
-    source: `${GITHUB}/digital-rose`,
-    live: "https://diego-trigo-iglesias.github.io/digital-rose/",
-    image: "digital-rose.webp",
+    source: `${GITHUB}/digital-garden`,
+    live: "https://diego-trigo-iglesias.github.io/digital-garden/",
+    image: "digital-garden.webp",
   },
   {
     slug: "casa-3d",

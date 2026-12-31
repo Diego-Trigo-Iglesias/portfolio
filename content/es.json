@@ -248,12 +248,12 @@
     }
   ],
   "projects": {
-    "digital-rose": {
-      "summary": "Cuatro flores de 59.338 glifos (rosa, lirio, girasol y tulipán) que nacen de la tierra y florecen en tiempo real.",
+    "digital-garden": {
+      "summary": "Siete flores de 59.338 glifos (rosa, lirio, girasol, tulipán, peonía, margarita y amapola) que nacen de la tierra y florecen en tiempo real.",
       "description": [
-        "Una pieza solo visual, sin audio ni dependencias: WebGL2 puro y un atlas de 256 glifos que dan forma a cada flor. Los glifos brotan del montículo de tierra, suben en espiral pegados al tallo y se despliegan hasta abrir la flor.",
-        "El selector de la parte superior cambia entre rosa, lirio violeta, girasol y tulipán. Cada una tiene su propio modelo procedural, paleta de color y tema para la interfaz, y vuelve a nacer de la tierra al elegirla. La rosa parte de una superficie paramétrica de Paul Nylander.",
-        "El diseño se adapta a móvil, tableta y escritorio, con controles de órbita, zoom y una línea de tiempo de 450 fotogramas repartidos en 15 segundos."
+        "Una pieza solo visual, sin audio ni dependencias: WebGL2 puro y un atlas de 256 glifos que dan forma a cada flor. Los glifos brotan del montículo de tierra, suben en espiral pegados al tallo y se despliegan hasta abrir la flor, con un pequeño rebote al asentarse.",
+        "El selector de la parte superior cambia entre rosa, lirio violeta, girasol, tulipán, peonía, margarita y amapola con un fundido cruzado. Cada una tiene su propio modelo procedural, paleta de color y tema para la interfaz, y vuelve a nacer de la tierra al elegirla. La rosa parte de una superficie paramétrica de Paul Nylander.",
+        "El render usa un framebuffer HDR, tone mapping filmícola, bloom, un fleco luminoso en los bordes de pétalos y hojas y polvo de glifos flotante. El diseño se adapta a móvil, tableta y escritorio, con controles de órbita, zoom y una línea de tiempo de 450 fotogramas repartidos en 15 segundos."
       ]
     },
     "casa-3d": {
