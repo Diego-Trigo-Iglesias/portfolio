@@ -248,6 +248,14 @@
     }
   ],
   "projects": {
+    "digital-rose": {
+      "summary": "Four flowers of 59,338 glyphs (rose, lily, sunflower and tulip) that sprout from the earth and bloom in real time.",
+      "description": [
+        "A visual-only piece, with no audio and no dependencies: plain WebGL2 and an atlas of 256 glyphs that shape every flower. The glyphs sprout from the mound of soil, climb the stem in a spiral and unfold until the flower opens.",
+        "The selector at the top switches between rose, violet lily, sunflower and tulip. Each one has its own procedural model, colour palette and interface theme, and is born again from the earth when chosen. The rose is based on a parametric surface by Paul Nylander.",
+        "The layout adapts to phone, tablet and desktop, with orbit and zoom controls and a timeline of 450 frames spread over 15 seconds."
+      ]
+    },
     "casa-3d": {
       "summary": "Upload a photo of a room, turn it into a 3D space and decorate it in the browser.",
       "description": [
