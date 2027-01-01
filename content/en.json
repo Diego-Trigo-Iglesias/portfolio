@@ -285,14 +285,19 @@
     "coin-finder": {
       "summary": "Upload photos of coins, analyse them and keep your collection.",
       "description": [
-        "App for coin collectors: upload a photo of a coin, compare it with the ones you already own and save it to your collection.",
-        "Built with Astro and React, with Clerk sign-in, a libSQL database and Sharp for image processing. It is deployed on Vercel and requires an account."
+        "App for coin collectors: you upload up to ten photos of a coin, compare it with the ones you already own and decide whether to save it to your collection. Each user only sees and edits their own coins.",
+        "The server computes a perceptual hash (64-bit dHash) of every photo and discards the duplicates in the submission. Gemini or OpenAI then propose type, year, country, denomination, mint and rarity, and the coin is compared with the collection by visual similarity and by data. Without an AI key the app still works, but it saves the coins unidentified.",
+        "Built with Astro in server-side rendering, Tailwind CSS, Clerk for sign-in, Turso (libSQL) as the database and Sharp for images. Locally it uses a SQLite file and in production the remote database. The middleware requires a session across the whole site except on the public routes.",
+        "The code is split in layers: constants and a dependency container in config, models, repository and image, analysis and comparison services in core, and database and cache in infrastructure. The API exposes upload, saving, paginated listing and the image of each coin.",
+        "It has tests for comparison, routes, API, migration and Clerk configuration, run in continuous integration against their own database. It is deployed on Vercel and requires an account."
       ]
     },
-    "mi-chatbot": {
-      "summary": "Chat with a Spring Boot backend and a Vue frontend, connected to the OpenAI API.",
+    "newshub": {
+      "summary": "News aggregator built with Next.js: headlines by country and search by topic.",
       "description": [
-        "Full-stack app: a Spring Boot API receives the messages, queries the OpenAI API and returns the answer to a chat interface built with Vue and TypeScript."
+        "News aggregator built with Next.js and React: headlines from eight countries and topic search in Spanish, sorted by date. The data comes from the GNews API.",
+        "The API key stays on the server: the browser only talks to /api/news, which requests ten articles per query and caches each response for ten minutes so the free plan quota is not exhausted.",
+        "It has tests with Vitest, type checking, a linter and a Docker image with Compose to run it locally."
       ]
     },
     "iot-sensor-simulator": {
@@ -301,34 +306,16 @@
         "Generates simulated readings of oxygen, temperature, pH, conductivity, turbidity and salinity, groups them by pool and exposes them through a small HTTP API on the local network."
       ]
     },
-    "task-manager": {
-      "summary": "To-do list with date and time, built with Vue 3 and Pinia.",
-      "description": [
-        "To-do list in Vue 3 and TypeScript with its state in Pinia. Add tasks with a date and time, mark them as done and delete them."
-      ]
-    },
-    "star-wars-app": {
-      "summary": "Star Wars characters with pagination and a detail page, from the SWAPI API.",
-      "description": [
-        "React app that queries the SWAPI API and shows the characters as cards, with pagination, loading and error states, and a detail page for each character."
-      ]
-    },
     "react-k8s-demo": {
       "summary": "Deployment exercise: a React app on Kubernetes with Docker and Minikube.",
       "description": [
         "Container exercise: a minimal React page packaged with Docker and deployed to a local Minikube cluster with its Deployment and Service manifests."
       ]
     },
-    "vue-slot-machine": {
-      "summary": "Slot machine with a budget and prizes, built with Vue.",
+    "mi-chatbot": {
+      "summary": "Chat with a Spring Boot backend and a Vue frontend, connected to the OpenAI API.",
       "description": [
-        "Slot machine in Vue and CSS: every spin is taken from the budget and matching symbols win a prize."
-      ]
-    },
-    "vue-drag-and-drop": {
-      "summary": "Lists with items that can be dragged from one to another, in Vue 3.",
-      "description": [
-        "Exercise with the native drag and drop API in Vue 3 and TypeScript: create items and move them between lists."
+        "Full-stack app: a Spring Boot API receives the messages, queries the OpenAI API and returns the answer to a chat interface built with Vue and TypeScript."
       ]
     }
   }
