@@ -4,6 +4,7 @@ const GITHUB = "https://github.com/Diego-Trigo-Iglesias";
  * In display order. The texts live in es.json and en.json, under the slug.
  * The slug is part of the public URL (/project/<slug>/): do not rename.
  * `image`: 16:9 capture in public/projects; the projects that have one are the featured ones.
+ * `gallery`: optional extra 16:9 captures (public/projects) shown on the project page.
  */
 export const projects = [
   {
@@ -29,6 +30,7 @@ export const projects = [
     source: `${GITHUB}/Motor-RPG.net`,
     live: "https://diego-trigo-iglesias.github.io/Motor-RPG.net/",
     image: "motor-rpg.webp",
+    gallery: ["motor-rpg-guerrero.webp", "motor-rpg-picaro.webp", "motor-rpg-dragon.webp"],
   },
   {
     slug: "cr-chapela-web",

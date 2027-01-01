@@ -40,7 +40,7 @@ src/letters.js  Alfabeto de los títulos
 src/school.js   Escena 3D
 ```
 
-Para añadir un proyecto, edita [`projects.js`](content/projects.js) y escribe sus textos en [`es.json`](content/es.json) y [`en.json`](content/en.json). Los destacados necesitan una captura 16:9 en `public/projects`.
+Para añadir un proyecto, edita [`projects.js`](content/projects.js) y escribe sus textos en [`es.json`](content/es.json) y [`en.json`](content/en.json). Los destacados necesitan una captura 16:9 en `public/projects`; las capturas extra de la ficha van en `gallery` (mismo formato).
 
 ## Comportamiento
 

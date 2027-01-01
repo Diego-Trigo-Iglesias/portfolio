@@ -161,6 +161,7 @@ const projectPage = (lang, project) => {
 <h1>${title(project.title)}</h1>
 <p class="summary">${escape(summary)}</p>
 ${project.image ? image(project, "eager") : ""}
+${project.gallery ? `<div class="gallery">${list(project.gallery, (name) => `<img src="${BASE}projects/${name}" alt="" width="800" height="450" loading="lazy">`)}</div>` : ""}
 <div class="detail"><div>${list(description, (text) => `<p>${escape(text)}</p>`)}</div>
 <div>${tags(project.tags)}<p class="actions">${project.live ? `<a class="button" href="${project.live}">${escape(ui["live-view"])}</a> ` : ""}<a href="${project.source}">${escape(ui.code)}</a></p></div></div>
 </article>
