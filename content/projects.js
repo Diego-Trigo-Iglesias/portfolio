@@ -30,7 +30,7 @@ export const projects = [
     source: `${GITHUB}/Motor-RPG.net`,
     live: "https://diego-trigo-iglesias.github.io/Motor-RPG.net/",
     image: "motor-rpg.webp",
-    gallery: ["motor-rpg-guerrero.webp", "motor-rpg-picaro.webp", "motor-rpg-dragon.webp"],
+    gallery: ["motor-rpg-guerrero.webp", "motor-rpg-picaro.webp", "motor-rpg-dragon.webp", "motor-rpg-titulo.webp"],
   },
   {
     slug: "cr-chapela-web",
