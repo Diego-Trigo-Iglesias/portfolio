@@ -95,6 +95,11 @@ a:hover {
   border-radius: 4px;
 }
 
+/* The skip link sends focus here; the page itself is not a control. */
+main:focus {
+  outline: none;
+}
+
 ::selection {
   background: var(--coral);
   color: var(--navy);
@@ -355,6 +360,11 @@ h3 {
   text-decoration: none;
 }
 
+.card h3 a,
+.next strong {
+  transition: color 0.25s;
+}
+
 .card h3 a:hover,
 .next:hover strong {
   color: var(--coral);
@@ -378,7 +388,7 @@ h3 {
 }
 
 .links a {
-  padding-block: 8px;
+  padding-block: 10px;
 }
 
 .more {
@@ -761,5 +771,38 @@ footer p {
 @media (max-width: 820px) {
   .gallery {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Narrow phones: the language switch always stays on screen, down to 320px. */
+@media (max-width: 380px) {
+  :root {
+    --edge: 14px;
+  }
+
+  .bar {
+    gap: 8px;
+    font-size: 0.8125rem;
+  }
+
+  .bar nav {
+    gap: 12px;
+  }
+
+  .logo {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+
+  .shot img {
+    transition: none;
   }
 }

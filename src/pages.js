@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { projects } from "../content/projects.js";
 import { heading } from "./letters.js";
 
-const ORIGIN = "https://diego-trigo-iglesias.github.io";
-const BASE = "/portfolio/";
+export const ORIGIN = "https://diego-trigo-iglesias.github.io";
+export const BASE = "/portfolio/";
 const MAIL = "diegotrigoiglesias@gmail.com";
 const GITHUB = "https://github.com/Diego-Trigo-Iglesias";
 const LINKEDIN = "https://www.linkedin.com/in/diego-trigo-iglesias";
@@ -20,11 +20,11 @@ const url = (lang, path = "") => `${BASE}${lang === "en" ? "en/" : ""}${path}`;
 const title = (text) => heading(text, escape(text));
 const list = (items, render) => items.map(render).join("");
 const tags = (items) => (items.length ? `<ul class="tags">${list(items, (tag) => `<li>${escape(tag)}</li>`)}</ul>` : "");
-const image = (project, loading) =>
-  `<img src="${BASE}projects/${project.image}" alt="" width="1280" height="720" loading="${loading}">`;
+const image = (project, loading, alt = "") =>
+  `<img src="${BASE}projects/${project.image}" alt="${escape(alt)}" width="1280" height="720" loading="${loading}" decoding="async"${loading === "eager" ? ' fetchpriority="high"' : ""}>`;
 
 /** The 3D scene takes a while to get ready, so it starts once the page has been drawn. */
-const afterPaint = `<script type="module">requestAnimationFrame(() => setTimeout(() => import("${BASE}school.js")))</script>`;
+const afterPaint = `<script type="module">requestAnimationFrame(() => setTimeout(() => import("${BASE}school.js").catch(() => {})))</script>`;
 
 const person = JSON.stringify({
   "@context": "https://schema.org",
@@ -32,12 +32,16 @@ const person = JSON.stringify({
   name: "Diego Trigo Iglesias",
   jobTitle: "Full-Stack & R&D Developer",
   url: `${ORIGIN}${BASE}`,
+  image: `${ORIGIN}${BASE}og.jpg`,
   address: { "@type": "PostalAddress", addressLocality: "Moaña", addressRegion: "Pontevedra", addressCountry: "ES" },
+  worksFor: { "@type": "Organization", name: "FishFarmFeeder" },
+  alumniOf: { "@type": "EducationalOrganization", name: "Aula Estudio" },
+  knowsAbout: ["TypeScript", "React", "Next.js", "Vue.js", "Node.js", "Java", "PostgreSQL", "Docker", "MQTT", "IoT"],
   sameAs: [GITHUB, LINKEDIN],
 });
 
 /** `path` is the address without the language: the same page exists in both. */
-const layout = ({ lang, path, title, description, body, head = "" }) => {
+const layout = ({ lang, path, title, description, body, head = "", canonical = true }) => {
   const { ui } = texts[lang];
   const other = lang === "es" ? "en" : "es";
   const section = (id) => `<a href="${url(lang)}#${id}">${escape(ui[id])}</a>`;
@@ -48,18 +52,26 @@ const layout = ({ lang, path, title, description, body, head = "" }) => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}">
-<link rel="canonical" href="${ORIGIN}${url(lang, path)}">
+<meta name="author" content="Diego Trigo Iglesias">
+<meta name="color-scheme" content="dark">
+${canonical ? `<link rel="canonical" href="${ORIGIN}${url(lang, path)}">
 <link rel="alternate" hreflang="es" href="${ORIGIN}${url("es", path)}">
 <link rel="alternate" hreflang="en" href="${ORIGIN}${url("en", path)}">
+<link rel="alternate" hreflang="x-default" href="${ORIGIN}${url("es", path)}">` : ""}
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Diego Trigo Iglesias">
 <meta property="og:locale" content="${lang === "es" ? "es_ES" : "en_US"}">
+<meta property="og:locale:alternate" content="${other === "es" ? "es_ES" : "en_US"}">
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
-<meta property="og:url" content="${ORIGIN}${url(lang, path)}">
+${canonical ? `<meta property="og:url" content="${ORIGIN}${url(lang, path)}">` : ""}
 <meta property="og:image" content="${ORIGIN}${BASE}og.jpg">
+<meta property="og:image:alt" content="${escape(ui["og-image-alt"])}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escape(title)}">
+<meta name="twitter:description" content="${escape(description)}">
 <link rel="icon" type="image/svg+xml" href="${BASE}icon.svg">
 <link rel="apple-touch-icon" href="${BASE}icon.png">
 <meta name="theme-color" content="#0a1a8f">
@@ -72,7 +84,7 @@ ${head}<style>${css}</style>
 <nav aria-label="${escape(ui["main-navigation"])}">${list(["projects", "experience", "contact"], section)}</nav>
 <a class="lang" href="${url(other, path)}" lang="${other}" hreflang="${other}" aria-label="${other === "en" ? "English" : "Español"}">${other.toUpperCase()}</a>
 </header>
-<main id="content">
+<main id="content" tabindex="-1">
 ${body}
 </main>
 <footer class="wide">
@@ -160,8 +172,8 @@ const projectPage = (lang, project) => {
 <p><a href="${url(lang)}#projects">${escape(ui.projects)}</a></p>
 <h1>${title(project.title)}</h1>
 <p class="summary">${escape(summary)}</p>
-${project.image ? image(project, "eager") : ""}
-${project.gallery ? `<div class="gallery">${list(project.gallery, (name) => `<img src="${BASE}projects/${name}" alt="" width="800" height="450" loading="lazy">`)}</div>` : ""}
+${project.image ? image(project, "eager", `${ui["screenshot-alt"]}: ${project.title}`) : ""}
+${project.gallery ? `<div class="gallery">${list(project.gallery, (name, index) => `<img src="${BASE}projects/${name}" alt="${escape(`${ui["screenshot-alt"]}: ${project.title} (${index + 1})`)}" width="800" height="450" loading="lazy" decoding="async">`)}</div>` : ""}
 <div class="detail"><div>${list(description, (text) => `<p>${escape(text)}</p>`)}</div>
 <div>${tags(project.tags)}<p class="actions">${project.live ? `<a class="button" href="${project.live}">${escape(ui["live-view"])}</a> ` : ""}<a href="${project.source}">${escape(ui.code)}</a></p></div></div>
 </article>
@@ -175,13 +187,14 @@ ${project.gallery ? `<div class="gallery">${list(project.gallery, (name) => `<im
   });
 };
 
-const textPage = (lang, path, name, paragraphs, head) =>
+const textPage = (lang, path, name, paragraphs, head, canonical = true) =>
   layout({
     lang,
     path,
     title: `${name} - Diego Trigo Iglesias`,
     description: name,
     head,
+    canonical,
     body: `<article class="project wide"><h1>${title(name)}</h1><div class="detail"><div>${list(paragraphs, (text) => `<p>${text}</p>`)}</div></div></article>`,
   });
 
@@ -221,8 +234,36 @@ export const pages = () => {
     "es",
     "",
     ui["not-found-title"],
-    [`<a class="button" href="${url("es")}">${escape(ui["back-to-home"])}</a>`],
+    [`<a class="button" href="${url("es")}">${escape(ui["back-to-home"])}</a> <a href="${url("en")}" lang="en" hreflang="en">English</a>`],
     NO_INDEX,
+    false,
   );
   return files;
 };
+
+/** Indexable pages, with their languages, for sitemap.xml. */
+export const sitemap = () => {
+  const paths = ["", ...projects.map((project) => `project/${project.slug}/`)];
+  const loc = (lang, path) => `${ORIGIN}${url(lang, path)}`;
+  const entries = paths.flatMap((path) =>
+    ["es", "en"].map(
+      (lang) => `  <url>
+    <loc>${loc(lang, path)}</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="${loc("es", path)}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${loc("en", path)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${loc("es", path)}"/>
+  </url>`,
+    ),
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join("\n")}
+</urlset>
+`;
+};
+
+export const robots = () => `User-agent: *
+Allow: /
+
+Sitemap: ${ORIGIN}${BASE}sitemap.xml
+`;

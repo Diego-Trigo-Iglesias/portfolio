@@ -550,6 +550,13 @@ addEventListener("pointerdown", ({ clientX, clientY }) => {
 });
 still.addEventListener("change", start);
 
+// If the graphics context is lost, the water gradient takes over until it is back.
+canvas.addEventListener("webglcontextlost", (event) => {
+  event.preventDefault();
+  canvas.classList.remove("ready");
+});
+canvas.addEventListener("webglcontextrestored", () => canvas.classList.add("ready"));
+
 resize();
 // The shaders compile in parallel, so the page answers in the meantime.
 await renderer.compileAsync(scene, camera);

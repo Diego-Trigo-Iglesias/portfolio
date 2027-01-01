@@ -2,7 +2,7 @@
 
 [![Deploy](https://github.com/Diego-Trigo-Iglesias/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/Diego-Trigo-Iglesias/portfolio/actions/workflows/deploy.yml)
 
-Portfolio personal, en español e inglés. Un banco de 6500 peces en 3D nada junto y cambia de figura al recorrer la página: un pez gigante, una corriente de datos, un remolino y un saludo.
+Portfolio personal, en español e inglés. Un banco de hasta 6500 peces en 3D nada junto y cambia de figura al recorrer la página: un pez gigante, una corriente de datos, un remolino y un saludo.
 
 **[Ver la web](https://diego-trigo-iglesias.github.io/portfolio/)**
 
@@ -24,10 +24,10 @@ npm run dev
 | Comando         | Qué hace                                             |
 | --------------- | ---------------------------------------------------- |
 | `npm run dev`   | Genera la web y la sirve en `localhost:3000`         |
-| `npm run build` | Genera la web en `dist/`                             |
-| `npm test`      | Comprueba los textos, los enlaces y las dependencias |
+| `npm run build` | Genera la web en `dist/`, con el sitemap y robots |
+| `npm test`      | Comprueba textos, enlaces, metadatos y dependencias  |
 
-Cada envío a `main` se publica.
+Cada envío a `main` se publica. El build genera también `sitemap.xml` y `robots.txt`.
 
 ## Estructura
 
