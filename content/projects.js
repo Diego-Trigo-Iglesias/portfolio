@@ -25,7 +25,7 @@ export const projects = [
   },
   {
     slug: "motor-rpg",
-    title: "Motor-RPG.net",
+    title: "Leyendas de Valdumbra",
     tags: ["C#", ".NET", "Raylib", "Blazor"],
     source: `${GITHUB}/Motor-RPG.net`,
     live: "https://diego-trigo-iglesias.github.io/Motor-RPG.net/",

@@ -104,7 +104,7 @@ test("images carry alt text, and project captures describe themselves", () => {
   }
   assert.match(files["project/digital-garden/index.html"], /alt="Captura del proyecto: Digital Garden"/);
   assert.match(files["en/project/digital-garden/index.html"], /alt="Project screenshot: Digital Garden"/);
-  assert.match(files["project/motor-rpg/index.html"], /alt="Captura del proyecto: Motor-RPG\.net \(1\)"/);
+  assert.match(files["project/motor-rpg/index.html"], /alt="Captura del proyecto: Leyendas de Valdumbra \(1\)"/);
 });
 
 test("outbound links use https and the skip link lands on a focusable main", () => {
