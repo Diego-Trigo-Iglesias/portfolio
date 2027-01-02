@@ -59,6 +59,8 @@ test("letters: accents add no width, and a missing letter stops the build", () =
   assert.equal(layoutWord("más").width, layoutWord("mas").width);
   assert.equal(layoutWord("más").letters.length, 4);
   assert.throws(() => layoutWord("ñ"), /not drawn/);
+  // The browser draws the greeting, and its error there is silent: check it here.
+  for (const { ui } of [es, en]) layoutWord(ui.greeting);
 });
 
 test("every page declares its language, canonical URL and translations", () => {

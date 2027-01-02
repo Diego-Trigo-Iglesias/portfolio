@@ -211,7 +211,8 @@ h3 {
 }
 
 .hero h1 {
-  --cap: clamp(46px, min(7.4vw, 14vh), 120px);
+  /* "IGLESIAS" mide 8,18 × --cap: el último término deja sitio a la columna de presentación. */
+  --cap: clamp(46px, min(7.4vw, 14vh, (90vw - 360px) / 8.18), 120px);
 }
 
 .hero h1 .letters {

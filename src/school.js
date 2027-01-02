@@ -24,7 +24,7 @@ import { layoutWord } from "./letters.js";
 
 const canvas = document.querySelector("canvas");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const small = innerWidth < 820;
+const small = innerWidth <= 820;
 const COUNT = small ? 2600 : 6500;
 
 /** Where each figure sits: x and y in half screens, scale, and rotation. Portrait screens use the second set. */
@@ -508,7 +508,8 @@ const loop = (now) => {
   // Nothing to draw while a solid section fills the window.
   if (rhythm.length < 13) {
     rhythm.push(delta);
-    beat = rhythm.toSorted((a, b) => a - b)[rhythm.length >> 1];
+    // 60 a second is always good enough: a 120 Hz screen drawing at 60 is not a slow device.
+    beat = Math.max(rhythm.toSorted((a, b) => a - b)[rhythm.length >> 1], 1 / 60);
     return;
   }
   if (covered()) return;

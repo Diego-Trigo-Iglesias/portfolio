@@ -267,7 +267,7 @@
       ]
     },
     "motor-rpg": {
-      "summary": "Juego de rol por turnos en .NET con sprites pixel art: combate animado con poses del propio sprite, cámara de impacto y efectos distintos en cada clase y acción, título con los héroes en acción, enemigos con movimiento propio, habilidades de clase, mazmorra con salas y antorcha, misiones y reto diario, en español e inglés. Se juega en el navegador con WebAssembly.",
+      "summary": "Juego de rol por turnos en .NET con pixel art animado, que se juega en el navegador con WebAssembly.",
       "description": [
         "Un RPG por turnos escrito en C#: muestra la intención de cada enemigo antes de actuar y propone elegir entre atacar, ataque fuerte, defender, usar la habilidad de clase, poción, bomba, antídoto o huir. Recorre seis localizaciones hasta el jefe de una mazmorra de cinco pisos en la que eliges entre dos salas (común, descanso, tesoro o élite) mientras administras la antorcha: si se apaga, tu daño cae un 25 %. El núcleo del combate está separado de la interfaz, así que el mismo motor mueve la versión de escritorio, con Raylib, y la web, con Blazor WebAssembly.",
         "Cada clase juega distinto: el guerrero aturde con Embestida, el mago lanza un Misil arcano que ignora escudo y defensa, y el pícaro asesta una Puñalada trapera con crítico garantizado. Hay tres misiones con recompensa, botín al vencer, venta de objetos y un reto diario que usa la fecha como semilla y guarda las mejores marcas locales. Si caes, despiertas en la aldea perdiendo parte de tu oro.",
